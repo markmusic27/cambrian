@@ -99,7 +99,7 @@ export default function Copy() {
             </li>
             <li>
               Frontier LLMs are also demonstrating striking spatial reasoning capabilities, strong enough to
-              generate realistic 3D environments and even actuate robots directly.
+              generate realistic 3D environments and actuate robots directly.
               <Ref n={2} /> We think much of the field still underestimates how much value these models can
               unlock when used creatively.
             </li>
