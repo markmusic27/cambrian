@@ -1,54 +1,73 @@
-# On the Cambrian Explosion, as a website
+<p align="center">
+  <img src=".github/thumbnail.png" width="800" alt="An ASCII-art mobile after Alexander Calder, its sheets printed with reinforcement-learning notation.">
+</p>
 
-The whitepaper as a website, laid out after [situational-awareness.ai](https://situational-awareness.ai/),
-with sidenotes after [vedder.io](https://vedder.io/misc/end_of_robot_learning.html). It is a
-[create-t3-app](https://create.t3.gg/) project: Next.js (App Router), React, TypeScript and Tailwind CSS.
+# Cambrian
 
-It is served at [cambrianresearch.org](https://cambrianresearch.org). The site it replaced, the ASCII
-mobile after Calder, is kept as it was in [`old-website/`](old-website/), outside this build.
+A research lab for people taking asymmetric bets in robot learning.
 
-## The text
+We're a small group of engineers and roboticists exploring ideas that are newly within reach. Most of us
+are Stanford researchers who also work in labs like [ILIAD](https://iliad.stanford.edu/),
+[REAL](https://real.stanford.edu/), and [Hazy Research](https://hazyresearch.stanford.edu/).
 
-The LaTeX source, `../whitepaper/Cambrian.tex`, is the only copy of the essay. After editing it, run:
+## Why now
 
-```bash
-npm run content
-```
+The economics and the possibilities of robotics research are shifting. Running an experiment used to take
+weeks: integrating components from several vendors, calibrating poses, and fabricating a test rig.
+Frontier AI has collapsed the cost of software and is beginning to do the same for parts of hardware. Most
+of the setup is no longer the bottleneck. Frontier models are also showing strong spatial reasoning,
+enough to generate realistic 3D environments and actuate robots directly, and we think much of the
+field still underestimates what they can unlock when used creatively. Together, these mean that testing a
+new idea now costs a fraction of what it did even a few months ago. Directions that once needed a
+well-funded lab and years of infrastructure are now within reach of a small group with a good idea and the
+will to pursue it.
 
-`scripts/convert-tex.ts` turns the LaTeX into `src/content/essay.json` (typed by
-`src/content/types.ts`) and copies in the figures and the fonts. Commit what it writes, so the
-site builds without the whitepaper folder beside it. It stops on any LaTeX command it does not know,
-so nothing is silently dropped.
+## The name
 
-## Running it
+The name comes from the [Cambrian explosion](https://en.wikipedia.org/wiki/Cambrian_explosion), when a
+convergence of environmental factors let life go from simple organisms to most of the animal forms alive
+today over a short stretch of geological time. We think robotics is nearing its Cambrian explosion. The right
+factors are lining up for an explosion in both deployment and new form factors, built to serve all sorts of
+functions. We’re eager to help bring it about, with the resources to take the work seriously and the
+freedom that comes from working outside commercial pressure.
+
+## Early directions
+
+- **Unexplored end effectors and dexterous tool use.** The field has mostly converged on parallel-jaw
+  grippers and dexterous hands. The space of possible bodies, and of ways to collect data for them, is
+  much larger than what's been tried.
+- **Automating the [novelty pump](https://vedder.io/misc/novelty_pump.html).** A robot policy only
+  improves from data that shows it something new, and finding that data today is manual work that doesn't
+  compound. We think frontier models can take over parts of this loop, from spotting failures to
+  generating new scenarios, toward a true data flywheel where every hour of deployment makes the policy
+  better.
+- **Embodied alignment.** Making sure robots act in ways that follow our intent, including the parts we
+  don't think to specify.
+
+## Get in touch
+
+If you have a bet you want to test and Cambrian sounds appealing to you, we'd like to hear from you,
+whether or not you're at Stanford or in a lab. Labs and companies interested in sponsoring research or learning more
+about what we're up to are welcome too.
+
+Email us at [mmusic@stanford.edu](mailto:mmusic@stanford.edu).
+
+## This repository
+
+Cambrian's work will live here. For now, it holds the landing page at
+[cambrianresearch.org](https://cambrianresearch.org), a Next.js site: one column of text beside an ASCII-art
+sculpture after Alexander Calder's [*Mobile sur deux plans*](https://www.centrepompidou.fr/en/ressources/oeuvre/cynjBoX) (1962), at the Centre Pompidou.
+The sculpture is a small physics simulation of a balanced mobile, printed in reinforcement-learning
+notation, that drifts in a slow air current and stirs when the cursor moves across it. Behind both, a
+contour map of a rolling terrain is printed in typewriter dashes and periods, clearing softly around the text
+and the sculpture. Gentle waves run along its lines, and now and then one flashes brown, teal, or rose.
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
 ```
 
-`npm run build` prerenders every page as static HTML. `npm run check` lints and typechecks.
-
-## Where things are
-
-- `src/app`: the introduction (`page.tsx`) and the other chapters (`[slug]/page.tsx`).
-- `src/components/SiteShell.tsx`, `Masthead.tsx` and `ScrollHeader.tsx`: the masthead and its
-  contents, and the header that stays at the top of the window once the page is scrolled.
-- `src/components/contours`: the colored contour lines behind the masthead, ported from the Cambrian
-  website's background (`config.ts` tunes them).
-- `src/components/essay`: the renderer for the essay's blocks and inline text, and the sidenotes.
-- `src/styles/globals.css`: fonts, colors, the PDF's faked bold and the drop cap.
-
-Everything is set in Benne, the face of both the PDF and situational-awareness.ai, apart from the
-typewriter face (CMU Typewriter) of the contour lines and the contents' numbers. The masthead's title
-and tagline follow situational-awareness.ai; its contents follow anthropic.com's model pages. The
-header at the top of the window is drawn in the "difference" blend, so it inverts whatever lies
-beneath it; the masthead's contour lines keep clear of its text instead. In the essay, bold is
-drawn the way the PDF draws it, by stroking each letter's outline: 2.5% of the type size for bold
-text (a little lighter than the PDF's 3.5%) and 1.6% for titles, as in the PDF.
-
-## The PDF
-
-`public/Cambrian.pdf`, linked as "Full essay as PDF", is a version of the paper without the lab's
-finances (no budget table or funding paragraph), the same cut as the website. It is put there by hand;
-`npm run content` leaves it alone, so the paper's own PDF never replaces it.
+The text is in `components/Copy.tsx`, the title and share image in `app/layout.tsx`, the colors in
+`app/globals.css`, the sculpture in `components/mobile/`, and the background in `components/field/` (each
+keeps its tuning knobs in `config.ts`). The page is set in Legitima, served from the committed
+`public/fonts-local/font.ttf` file. The sculpture and the background are printed in CMU Typewriter.
