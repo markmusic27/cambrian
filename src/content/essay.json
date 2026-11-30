@@ -989,7 +989,7 @@
       {
        "t": "p",
        "c": [
-        "I think every robotics company should ask itself: if robot foundation models are “solved,” are we better or worse off? Do we still have a business? The companies that succeed will be the ones that can use better models to grow their businesses exponentially. Product companies are the perfect example, since the product or service they provide gets far better with a more capable model.",
+        "I think every robotics company should ask itself: if robot foundation models are “solved,” are we better or worse off? Do we still have a business? The companies that succeed will be the ones that can use better models to grow their businesses massively. Product companies are the perfect example, since the product or service they provide gets far better with a more capable model.",
         {
          "t": "note",
          "n": 19,
@@ -1005,13 +1005,13 @@
           "."
          ]
         },
-        " For infrastructure companies, it would mean their data business collapses, and that deployment infrastructure is where the money is. However, I think the arrival of an immensely capable RFM will drive demand for robot infrastructure to new heights, since the value a robot can provide through deployment will no longer be limited to the few tasks it was trained for."
+        " For infrastructure companies, it would mean their data business collapses (more on this below), and that deployment infrastructure is where the money is. However, I think the arrival of an immensely capable RFM will drive demand for robot infrastructure to new heights, since the value a robot can provide through deployment will no longer be limited to the few tasks it was trained for."
        ]
       },
       {
        "t": "p",
        "c": [
-        "Whether the data business does collapse depends largely on whether the sim-to-real gap persists. Today, training in simulation is hard because modeling the vast diversity of real environments is hard, and a simulator’s states and transitions are fundamentally different from the real world’s. I don’t think this will last long. The bottleneck is building good simulators and accurately converting real environments into simulated ones, and frontier models are already good at both, as Argon’s real-to-sim pipeline shows. More powerful world models and coding agents will quickly close this gap. Even so, the novelty paradox means that perfectly realistic simulation isn’t enough, since you still need to generate the long tail of scenarios that only appear in deployment. If the gap does persist, large teleoperation and DAgger-style correction fleets generating novel data will remain imperative."
+        "Whether the data business does collapse depends largely on whether the sim-to-real gap persists. Today, training in simulation is hard because modeling the vast diversity of real environments is hard, and a simulator’s states and transitions are fundamentally different from the real world’s. I don’t think this will last long. The bottleneck is building good simulators and accurately converting real environments into simulated ones, and frontier models are already good at both, as Argon’s real-to-sim pipeline shows. More powerful world models and coding agents will quickly close this gap. Even so, and because of the novelty paradox, it’s possible that a perfectly realistic simulation isn’t enough, and you still need to generate the long tail of scenarios that only appear in deployment. If the gap does persist, large teleoperation and DAgger-style correction fleets generating novel data will remain imperative."
        ]
       }
      ]
