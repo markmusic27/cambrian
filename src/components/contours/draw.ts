@@ -87,12 +87,15 @@ export type ContourField = { burst: (hex: string) => void; stop: () => void };
 /**
  * Starts drawing on `canvas` (as wide as the window) behind a masthead `mast` CSS px tall; the
  * canvas reaches below it as far as the fade does. `boxes` holds a box around each line of text
- * the lines keep clear of, as left, top, right, bottom in the canvas's CSS px.
+ * the lines keep clear of, as left, top, right, bottom in the canvas's CSS px. With `still`, the
+ * lines are drawn once, as they stand `still` s in, and never move, flash or burst (for the
+ * thumbnail).
  */
 export function runContours(
   canvas: HTMLCanvasElement,
   mast: number,
   boxes: Float64Array,
+  { still }: { still?: number } = {},
 ): ContourField {
   const ctx = canvas.getContext("2d");
   if (!ctx) return { burst: () => undefined, stop: () => undefined };
@@ -686,7 +689,13 @@ export function runContours(
   }
 
   function burst(hex: string) {
-    if (reduce || !glyphs.count || clock - lastBurst < B.cooldown) return;
+    if (
+      reduce ||
+      still !== undefined ||
+      !glyphs.count ||
+      clock - lastBurst < B.cooldown
+    )
+      return;
     lastBurst = clock;
     const made = flash(B.count, burstSheet(hex), B.spread);
     // Now and then one or two of the burst's lines flash blue instead.
@@ -705,7 +714,7 @@ export function runContours(
     const g = glyphs;
     place(reduce ? 0 : time);
 
-    if (!reduce && g.count && clock >= nextLone) {
+    if (!reduce && still === undefined && g.count && clock >= nextLone) {
       flash(1, burstSheet(B.accent.hex), 0);
       nextLone = clock + gap();
     }
@@ -773,10 +782,11 @@ export function runContours(
     }
     frame = requestAnimationFrame(tick);
   };
-  draw(0);
+  draw(still ?? 0);
   const watch = new IntersectionObserver(([entry]) => {
     visible = !!entry?.isIntersecting;
-    if (visible && !reduce && !frame) frame = requestAnimationFrame(tick);
+    if (visible && !reduce && still === undefined && !frame)
+      frame = requestAnimationFrame(tick);
   });
   watch.observe(canvas);
 

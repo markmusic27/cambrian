@@ -78,8 +78,11 @@ function measureText(
  */
 export function Contours({
   behind,
+  still,
 }: {
   behind: React.RefObject<HTMLElement | null>;
+  /** Draw the lines once, as they stand this many seconds in, and leave them (the thumbnail). */
+  still?: number;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -97,7 +100,14 @@ export function Contours({
       field?.stop();
       const reach = mast.offsetHeight * CONTOURS.fade.to + CONTOURS.fade.rough;
       const roots = main ? [mast, main] : [mast];
-      field = runContours(el, mast.offsetHeight, measureText(roots, el, reach));
+      field = runContours(
+        el,
+        mast.offsetHeight,
+        measureText(roots, el, reach),
+        {
+          still,
+        },
+      );
     };
     // Drawn at once, and again when the faces are in (Exposure for the characters, and every
     // face for where the text sits).
@@ -134,7 +144,7 @@ export function Contours({
       document.removeEventListener("focusin", onOver);
       field?.stop();
     };
-  }, [behind]);
+  }, [behind, still]);
 
   return (
     <canvas

@@ -13,8 +13,10 @@ export const SITE = {
   author: "Mark Music",
   date: "November 2026",
   pdf: "/Cambrian.pdf",
-  description:
-    "Robotics is nearing its Cambrian explosion. An essay by Mark Music on why, and on Cambrian, a student-run robotics lab at Stanford to help bring it about.",
+  /** The link preview's description, and the page's meta description. */
+  description: "Notes on a new era of robotics",
+  /** Where the site lives, so the link preview's image has a full address. */
+  url: "https://cambrianresearch.org",
 };
 
 /**

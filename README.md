@@ -51,3 +51,13 @@ masthead's contour lines keep clear of its text instead.
 `public/Cambrian.pdf`, linked as "Full essay as PDF", is a version of the paper without the lab's
 finances (no budget table or funding paragraph), the same cut as the website. It is put there by hand;
 `npm run content` leaves it alone, so the paper's own PDF never replaces it.
+
+## The link preview
+
+`src/app/opengraph-image.png` (and its copy, `twitter-image.png`) is the image shown when the site
+is shared: the masthead's contour lines, held still, behind the title and tagline in Exposure,
+2400 × 1260 (1200 × 630 at twice the resolution). It is made from the `/thumbnail` page
+(`src/components/Thumbnail.tsx`), which is not linked anywhere and asks search engines to skip it.
+To remake it after changing the title, tagline or lines, open `/thumbnail` in the dev server at a
+1200 × 630 window on a 2× screen, then draw the page's canvas and its two lines of text into a
+2400 × 1260 canvas and save it over both files.

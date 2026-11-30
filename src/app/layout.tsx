@@ -31,14 +31,25 @@ const exposure = localFont({
 });
 
 // Every page shares this title; no page sets its own.
+// The link preview's image is src/app/opengraph-image.png (and twitter-image.png), made from the
+// /thumbnail page.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: SITE.metaTitle,
   description: SITE.description,
+  applicationName: SITE.metaTitle,
   authors: [{ name: SITE.author }],
   openGraph: {
     title: SITE.metaTitle,
+    siteName: SITE.metaTitle,
     description: SITE.description,
+    url: "/",
     type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.metaTitle,
+    description: SITE.description,
   },
 };
 
