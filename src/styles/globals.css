@@ -1,0 +1,160 @@
+@import "tailwindcss";
+/* The previous site, kept in old-website/, is not part of this one. */
+@source not "../../old-website";
+
+/* Computer Modern's typewriter face (CMU Typewriter), as on the Cambrian website, served from the
+   computer-modern package. */
+@font-face {
+  font-family: "CMU Typewriter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/fonts/cmu-typewriter-text-500-roman.woff2")
+    format("woff2");
+}
+
+/*
+ * Laid out after situational-awareness.ai, with its masthead, spacing and colors, and the text's
+ * size and width after whatisintelligence.antikythera.org. Everything is set in
+ * Benne, the face of both that site and the PDF. Bold text and titles in the essay are drawn the
+ * way the PDF draws bold; the masthead uses the browser's bold, as situational-awareness.ai does.
+ * Light mode only.
+ */
+
+/* --font-benne comes from next/font in src/app/layout.tsx. */
+@theme inline {
+  --font-text: var(--font-benne), Georgia, serif;
+  /* The typewriter face of the masthead's contour lines and its contents' numbers. */
+  --font-mono: "CMU Typewriter", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@theme {
+  --color-ink: #000000;
+  --color-heading: #0a0a0a;
+  --color-link: #0c0707;
+  /* Links turn blue on hover, as on situational-awareness.ai. */
+  --color-link-hover: #0000ff;
+  --color-muted: #6d6d6d;
+  --color-rule: #c9c9c9;
+  --color-table-ink: #1a1a1a;
+  --color-table-desc: #524f42;
+  --color-highlight: #f6f5ef;
+}
+
+/*
+ * The text's size and the column's width, after whatisintelligence.antikythera.org: 20px type in an
+ * 824px column on wide screens, the column 52% of the window less the side margins below 1700px,
+ * 16px type from 1024px down, and 18px type in a column nearly the window's width from 850px down.
+ */
+:root {
+  color-scheme: light only;
+  --base: 20px;
+  --pad-body: calc(var(--base) * 2);
+  --width-text: 824px;
+  --lh: 1.5;
+}
+@media (max-width: 1700px) {
+  :root {
+    --width-text: calc(52vw - var(--pad-body) * 2);
+  }
+}
+@media (max-width: 1024px) {
+  :root {
+    --base: 16px;
+  }
+}
+@media (max-width: 850px) {
+  :root {
+    --base: 18px;
+    --width-text: calc(100vw - var(--pad-body) * 6);
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --width-text: calc(100vw - var(--pad-body) * 2);
+    --lh: 1.35;
+  }
+}
+
+html {
+  background: #ffffff;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Anchors land just below the header that stays at the top of the window, which is four lines
+     of the text's size tall (src/components/ScrollHeader.tsx). */
+  scroll-padding-top: calc(var(--base) * 4);
+}
+
+body {
+  /* No background of its own: the page's white is html's, so the masthead's contour lines
+     (src/components/contours/), drawn beneath everything, show through. */
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: var(--base);
+  /* Unitless, so text of other sizes inherits it. */
+  line-height: var(--lh);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Bold drawn the way the PDF draws it. Benne has no bold, so the PDF fakes one by
+ * stroking each letter's outline: 3.5% of the type size for bold text (fontspec's FakeBold=3.5),
+ * and 1.6% for the title (FakeBold=1.6). The site uses the title's 1.6% as is, and a lighter 2.5%
+ * for bold text. Both replace the browser's own synthetic bold.
+ */
+@utility pdf-bold {
+  font-weight: 400;
+  -webkit-text-stroke: 0.025em currentColor;
+}
+@utility pdf-bold-title {
+  font-weight: 400;
+  -webkit-text-stroke: 0.016em currentColor;
+}
+
+/* Links are underlined in the text's color, and turn blue on hover. */
+@utility prose-link {
+  color: var(--color-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 0.12s ease;
+  &:hover {
+    color: var(--color-link-hover);
+  }
+}
+
+/*
+ * KaTeX sets math at 1.21em by default, sized for fonts with a large x-height. Benne's lowercase
+ * stands about 0.95 as tall as KaTeX's at the same size, so this sets the math at 0.95em, letter
+ * heights matched to the text around it. (Unlayered and after katex.min.css, so it wins.)
+ */
+.katex {
+  font-size: 0.95em;
+}
+
+@layer components {
+  /*
+   * The opening initial, as the PDF's \lettrine[lines=3]: three lines tall, its top at the cap
+   * height of the first line and its foot on the baseline of the third.
+   */
+  .drop-cap::first-letter {
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+    margin-inline-end: 0.06em;
+    color: var(--color-heading);
+    font-weight: 400;
+    -webkit-text-stroke: 0;
+  }
+  /* Browsers without initial-letter (Firefox) get a float sized to the same three lines. */
+  @supports not ((initial-letter: 3) or (-webkit-initial-letter: 3)) {
+    .drop-cap::first-letter {
+      float: left;
+      margin: 0.09em 0.06em 0 0;
+      font-size: 4.25em;
+      line-height: 0.7;
+    }
+  }
+}

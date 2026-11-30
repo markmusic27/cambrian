@@ -1,0 +1,84 @@
+"use client";
+
+import Link from "next/link";
+import { useRef } from "react";
+
+import { NAV, SITE } from "~/lib/site";
+import { Contours } from "./contours/Contours";
+
+/** A run of periods longer than any gap it fills; the row clips it. */
+const LEADER = ".".repeat(240);
+
+/*
+ * The masthead: the title and tagline as situational-awareness.ai sets them, over colored contour
+ * lines (contours/) that fade into the page below, then the contents, set as anthropic.com sets the
+ * contents of its model pages: each entry's number in brackets in a typewriter face, a leader of
+ * periods, and its title, a size smaller below 768px. Pointing at an entry bursts the contour lines
+ * into a dark brown (data-burst; site.ts sets the color).
+ * The lines keep a rough patch of white clear around all of it (contours/config.ts, CONTOURS.text).
+ * (Class names are written out in full so Tailwind can find them.)
+ */
+export function Masthead({ current }: { current: string }) {
+  const area = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={area} className="relative flow-root">
+      <Contours behind={area} />
+
+      <div>
+        <header className="relative mx-auto mt-[2.625em] mb-[1.75em] min-h-[1em] px-[1.75em] text-center text-[18px] [overflow-wrap:break-word]">
+          {/* The theme's clearfix (display: table before and after) keeps the title's top margin
+              from collapsing into the header's. */}
+          <div className="before:table before:content-['_'] after:clear-both after:table after:content-['_']">
+            <p className="mt-[0.4375em] text-[38px] leading-[1.2] font-bold text-[#0a0a0a]">
+              <Link href="/" className="text-inherit no-underline">
+                {SITE.title}
+              </Link>
+            </p>
+            {/* The site's 0.75 line height, loosened on phones, where this longer tagline wraps. */}
+            <p className="mt-[0.4375em] text-[30px] leading-[1.05] text-[#6d6d6d] min-[32.375em]:leading-[0.75]">
+              {SITE.tagline}
+            </p>
+          </div>
+        </header>
+
+        <nav
+          aria-label="Contents"
+          className="mx-auto box-content max-w-[440px] px-[18px] pt-[0.5em] pb-[1.5em] min-[768px]:px-[1.75em]"
+        >
+          <ol className="m-0 list-none p-0 text-[16px] leading-[1.15] text-[#0c0707] min-[768px]:text-[18px] min-[768px]:leading-none">
+            {NAV.map((item) => {
+              const isCurrent = item.key === current;
+              return (
+                <li key={item.key}>
+                  <Link
+                    href={item.href}
+                    aria-current={isCurrent ? "page" : undefined}
+                    data-burst={item.color}
+                    className={`flex items-baseline gap-[2px] rounded-[2px] py-[7px] text-inherit no-underline transition-[opacity,color] duration-200 hover:text-[#0000ff] focus-visible:text-[#0000ff] focus-visible:outline-2 focus-visible:outline-offset-[3px] ${
+                      isCurrent ? "opacity-60" : ""
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-[13px] leading-none whitespace-nowrap min-[768px]:text-[15px]"
+                    >
+                      [{item.num}]
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="mx-[4px] min-w-[16px] flex-1 overflow-hidden tracking-[1px] whitespace-nowrap"
+                    >
+                      {LEADER}
+                    </span>
+                    <span className="text-right">{item.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      </div>
+    </div>
+  );
+}
