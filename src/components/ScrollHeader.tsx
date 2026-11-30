@@ -19,6 +19,8 @@ const SLACK = 4;
  * (the end of the masthead) have gone up past the top of the window.
  */
 const COVER_FADE = 120;
+/** How far the backdrop reaches below the header, fading from white to clear over that height. */
+const COVER_EDGE = 32;
 
 /*
  * The header that stays at the top of the window, after whatisintelligence.antikythera.org's. It
@@ -58,7 +60,7 @@ export function ScrollHeader() {
           ? Math.min(1, Math.max(0, 1 + below / COVER_FADE))
           : 0;
         cover.current.style.opacity = `${opacity}`;
-        cover.current.style.height = `${top}px`;
+        cover.current.style.height = `${top + COVER_EDGE}px`;
       }
 
       let current: Section | null = null;
@@ -92,11 +94,12 @@ export function ScrollHeader() {
 
   return (
     <>
-      {/* The phones' backdrop, under the header and outside its blend (see update). */}
+      {/* The phones' backdrop, under the header and outside its blend (see update), its last 32px
+          (COVER_EDGE) fading to clear. */}
       <div
         ref={cover}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-30 hidden bg-white opacity-0 max-[640px]:block"
+        className="pointer-events-none fixed inset-x-0 top-0 z-30 hidden bg-[linear-gradient(to_bottom,#fff_calc(100%-32px),#fff0)] opacity-0 max-[640px]:block"
       />
       <div
         ref={bar}
