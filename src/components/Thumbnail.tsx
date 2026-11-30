@@ -35,13 +35,13 @@ export function Thumbnail() {
         >
           <p
             id="thumb-title"
-            className="m-0 text-[70px] leading-[1.2] font-bold whitespace-nowrap text-[#0a0a0a]"
+            className="m-0 text-[58px] leading-[1.2] font-bold whitespace-nowrap text-[#0a0a0a] uppercase"
           >
             {SITE.title}
           </p>
           <p
             id="thumb-tagline"
-            className="m-0 mt-[0.55em] text-[52px] leading-[1.2] whitespace-nowrap text-[#6d6d6d]"
+            className="m-0 mt-[0.55em] text-[46px] leading-[1.2] whitespace-nowrap text-[#6d6d6d]"
           >
             {SITE.tagline}
           </p>

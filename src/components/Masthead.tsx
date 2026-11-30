@@ -30,7 +30,7 @@ export function Masthead({ current }: { current: string }) {
           {/* The theme's clearfix (display: table before and after) keeps the title's top margin
               from collapsing into the header's. */}
           <div className="before:table before:content-['_'] after:clear-both after:table after:content-['_']">
-            <p className="mt-[0.4375em] text-[38px] leading-[1.2] font-bold text-[#0a0a0a]">
+            <p className="mt-[0.4375em] text-[38px] leading-[1.2] font-bold text-[#0a0a0a] uppercase">
               <Link href="/" className="text-inherit no-underline">
                 {SITE.title}
               </Link>

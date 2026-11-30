@@ -110,6 +110,24 @@ body {
   -webkit-text-stroke: 0.012em currentColor;
 }
 
+/*
+ * On phones the asides reach both edges of the screen: they reach out past the text's column by the
+ * page's side margin (--pad-body), with more room above and below than on wider screens, and their
+ * text keeps to the column. One inside a numbered list
+ * reaches out past the list's indent as well (the ol's 1.4em and the li's 0.25em in Blocks.tsx).
+ */
+@media (max-width: 640px) {
+  .aside-box {
+    margin-inline: calc(var(--pad-body) * -1);
+    margin-block: 3.5em;
+    padding-inline: var(--pad-body);
+  }
+  li .aside-box {
+    margin-left: calc(var(--pad-body) * -1 - 1.65em);
+    padding-left: calc(var(--pad-body) + 1.65em);
+  }
+}
+
 /* Links are underlined in the text's color, and turn blue on hover. */
 @utility prose-link {
   color: var(--color-link);

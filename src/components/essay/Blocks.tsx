@@ -40,9 +40,10 @@ function BlockNode({ block }: { block: Block }) {
 
     // Set as situational-awareness.ai sets its asides ("From chatbot to agent-coworker"): a light
     // gray box the width of the text, padded 1em by 1.5em, under a bold italic title, in full-size type.
+    // On phones it reaches both edges of the screen (.aside-box in globals.css).
     case "aside":
       return (
-        <aside className="my-[1.45em] bg-[#f6f6f6] px-[1.5em] py-[1em]">
+        <aside className="aside-box my-[1.45em] bg-[#f6f6f6] px-[1.5em] py-[1em]">
           <p className="pdf-bold text-heading mt-[0.5em] mb-[0.75em] text-[1.05em] leading-[1.1] italic">
             <Inlines nodes={block.title} />
           </p>

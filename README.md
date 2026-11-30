@@ -60,4 +60,5 @@ is shared: the masthead's contour lines, held still, behind the title and taglin
 (`src/components/Thumbnail.tsx`), which is not linked anywhere and asks search engines to skip it.
 To remake it after changing the title, tagline or lines, open `/thumbnail` in the dev server at a
 1200 × 630 window on a 2× screen, then draw the page's canvas and its two lines of text into a
-2400 × 1260 canvas and save it over both files.
+2400 × 1260 canvas and save it over both files. The title is set in capitals with CSS, so it has to
+be drawn upper-cased.
