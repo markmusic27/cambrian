@@ -1,0 +1,2248 @@
+{
+ "chapters": [
+  {
+   "slug": "",
+   "label": "Introduction",
+   "title": "On the Cambrian Explosion",
+   "blocks": [
+    {
+     "t": "p",
+     "c": [
+      "For most of its history, life on Earth was blind. Small organisms of the early seas perceived their world through touch and chemoreception, an archaic sense of smell for whatever drifted nearby. Then, a little over half a billion years ago, a convergence of environmental factors let life go from these simple organisms to most of the animal forms alive today over a short stretch of geological time. Biologists call this the ",
+      {
+       "t": "a",
+       "href": "https://en.wikipedia.org/wiki/Cambrian_explosion",
+       "c": [
+        "Cambrian explosion"
+       ]
+      },
+      ". Many theories have been proposed on what set this period of immense diversification off, but the one I find most compelling is the evolution of vision.",
+      {
+       "t": "note",
+       "n": 1,
+       "c": [
+        "Andrew Parker first proposed this “light switch” hypothesis in ",
+        {
+         "t": "a",
+         "href": "https://doi.org/10.1098/rspb.1998.0385",
+         "c": [
+          {
+           "t": "em",
+           "c": [
+            "Colour in Burgess Shale Animals and the Effect of Light on Evolution in the Cambrian"
+           ]
+          }
+         ]
+        },
+        " (1998), and developed it at length in ",
+        {
+         "t": "em",
+         "c": [
+          "In the Blink of an Eye"
+         ]
+        },
+        " (2003), the book Pratt himself cites."
+       ]
+      },
+      " Once animals could see, they could hunt and they could find mates, and every creature on Earth, or at least those that survived, had to evolve."
+     ],
+     "dropCap": true
+    },
+    {
+     "t": "p",
+     "c": [
+      "Roboticists have wondered for over a decade whether their own field would see such an explosion. In 2015, Gill Pratt, then overseeing the DARPA Robotics Challenge, argued that since machines were just beginning to see, robotics might be on the verge of the same kind of diversification.",
+      {
+       "t": "note",
+       "n": 2,
+       "c": [
+        "Pratt, ",
+        {
+         "t": "a",
+         "href": "https://doi.org/10.1257/jep.29.3.51",
+         "c": [
+          {
+           "t": "em",
+           "c": [
+            "Is a Cambrian Explosion Coming for Robotics?"
+           ]
+          }
+         ]
+        },
+        " (2015), an essay for the ",
+        {
+         "t": "em",
+         "c": [
+          "Journal of Economic Perspectives"
+         ]
+        },
+        ". Pratt pointed out that the base technologies robots depend on, particularly “computing, data storage, and communications,” had been improving exponentially and were becoming widely accessible through wireless networks and the cloud."
+       ]
+      },
+      " He was, however, careful not to specify timelines. What was missing, he wrote, was generalization. Robots couldn’t yet leverage what they had learned to handle situations outside their training. Sight had arrived, but with nothing to make sense of the world it revealed. Once machines had both, he predicted, the explosion would begin."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Eleven years later, the shackles of Moravec’s paradox have come loose,",
+      {
+       "t": "note",
+       "n": 3,
+       "c": [
+        "Moravec’s paradox is the observation that the easy things for humans, like recognizing a face, are hard for machines, and the hard things for humans, like chess, are easy for machines. Deep learning has been loosening the paradox ever since neural nets learned to recognize objects in the early 2010s, and today a single model can look at a scene and control a robot within it. Moravec, ",
+        {
+         "t": "em",
+         "c": [
+          "Mind Children"
+         ]
+        },
+        " (1988)."
+       ]
+      },
+      " and Pratt’s question may soon receive its answer. I think robotics is nearing its Cambrian explosion. The right factors are lining up for an explosion in both deployment and new form factors, built to serve all sorts of functions. I believe this because the economics and the possibilities of robotics research are shifting. There are three trends that I am observing:"
+     ]
+    },
+    {
+     "t": "ol",
+     "items": [
+      [
+       {
+        "t": "p",
+        "c": [
+         {
+          "t": "strong",
+          "c": [
+           "Validating a research direction has become dramatically cheaper and faster."
+          ]
+         },
+         " Until recently, setting up a single experiment could take weeks. You sourced parts from several vendors, integrated them, calibrated camera and end-effector poses, fabricated a data-collection rig, and wrote the code to run it all. Frontier AI has now collapsed the cost of software and is beginning to do the same for parts of hardware.",
+         {
+          "t": "note",
+          "n": 4,
+          "c": [
+           "Two members of OpenAI’s team recently used GPT-6 Astra to design a small device for talking to Codex in under a week. Astra produced the enclosure, designed the circuit board, and firmware without human edits. OpenAI, ",
+           {
+            "t": "a",
+            "href": "https://openai.com/index/accelerating-engineering-for-the-physical-world/",
+            "c": [
+             {
+              "t": "em",
+              "c": [
+               "Accelerating Engineering for the Physical World"
+              ]
+             }
+            ]
+           },
+           " (2026)."
+          ]
+         },
+         " The time to design a mechanical part is approaching the time it takes to print it, and iterating on a circuit board is limited mostly by how fast the components arrive. We’ve seen this firsthand. Last spring, a few of us built a self-driving golf cart",
+         {
+          "t": "note",
+          "n": 5,
+          "c": [
+           "The cart was built by Felipe Barbosa, Alex Kim, Georg von Manstein, Ethan Goodhart, and me, and it is open-sourced at ",
+           {
+            "t": "a",
+            "href": "https://github.com/autonomous-golf-cart/autonomousn-golf-cart",
+            "c": [
+             "github.com/autonomous-golf-cart"
+            ]
+           },
+           "."
+          ]
+         },
+         " to test whether VLA models could generalize to a new environment and a new embodiment: Stanford campus, and a golf cart. Codex iteratively designed the mechanism that turns the steering wheel. At first it wasn’t accurate (the belt and pulley had slack) so Codex had me collect data on the steering-angle error, trained a small MLP to predict it, and corrected for it whenever it steered.",
+         {
+          "t": "note",
+          "n": 6,
+          "c": [
+           "Now that software is free, the nature of building robotics has changed. Measuring the steering wheel’s true angle meant designing and mounting an involved hall-effect sensor to read it. Instead, I spent one long night recording how far the wheel strayed from its target, and Codex trained a small MLP to predict it. It worked perfectly. ",
+           {
+            "t": "em",
+            "c": [
+             "Comparatively simple hardware is now all you need."
+            ]
+           }
+          ]
+         },
+         " For comparison, Google’s first self-driving prototype, which would become Waymo, took a team of DARPA veterans about eleven months and millions of dollars.",
+         {
+          "t": "note",
+          "n": 7,
+          "c": [
+           "Google’s project began in January 2009 with about fifteen veterans of the DARPA challenges, and that December its cars drove their first 100-mile route without human intervention. Each car carried a $75,000 lidar, and by 2015 the project had spent $1.1 billion [",
+           {
+            "t": "a",
+            "href": "https://waymo.com/blog/2020/04/in-the-drivers-seat-1000-mile-challenge/",
+            "c": [
+             "Waymo"
+            ]
+           },
+           ", ",
+           {
+            "t": "a",
+            "href": "https://spectrum.ieee.org/cars-that-think/transportation/self-driving/google-has-spent-over-11-billion-on-selfdriving-tech",
+            "c": [
+             "Harris"
+            ]
+           },
+           "]."
+          ]
+         },
+         " Ours was simpler, but it drove itself within six weeks, on $10,000."
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "c": [
+         {
+          "t": "strong",
+          "c": [
+           "Frontier language models are unveiling new research paradigms."
+          ]
+         },
+         " In the old world of yestermonth, the prevailing view was that generalization required dedicated robot foundation models (RFMs). Vision-Language-Action (VLA) models and World Action (WAM) models offer different avenues to the same end-goal of zero and few-shot generalization, meaning that a robot can do tasks it wasn’t explicitly trained on, or learn them from a handful of examples.",
+         {
+          "t": "note",
+          "n": 8,
+          "c": [
+           "In fact, within a single month this August, three frontier robotics labs independently claimed to have reached the “GPT-3 moment” for robotics [",
+           {
+            "t": "a",
+            "href": "https://x.com/DynaRobotics/status/2086856327150858298",
+            "c": [
+             "Dyna"
+            ]
+           },
+           ", ",
+           {
+            "t": "a",
+            "href": "https://x.com/GeneralistAI/status/2090161945307664621",
+            "c": [
+             "Generalist"
+            ]
+           },
+           ", ",
+           {
+            "t": "a",
+            "href": "https://x.com/deepakpathak/status/2092301486449725586",
+            "c": [
+             "Skild"
+            ]
+           },
+           "]. Read charitably, they’re suggesting that their models are few-shot learners, meaning that they can perform tasks never before seen with a few examples, similar to how GPT-3 could learn from examples in-context. This unlocks the ability to teach robots new skills quickly, long after the policy has finished training."
+          ]
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "c": [
+         "The latest series of LLMs, namely GPT-6 Astra, have arrived at robotics from another direction entirely. Their spatial reasoning capabilities are now strong enough to build realistic 3D environments from a single image and actuate robots directly.",
+         {
+          "t": "note",
+          "n": 9,
+          "c": [
+           "NVIDIA tested GPT-6 Astra, with no robot-policy finetuning, on RoboLab-120, a benchmark of 120 simulated manipulation tasks. Driving the arm directly, it succeeded 66% of the time, and 75% in an agentic setup, against 37% for NVIDIA’s own Cosmos3-Nano-Policy and 28% for ",
+           {
+            "t": "math",
+            "tex": "\\pi_{0.5}"
+           },
+           ", though each call took around 19 seconds. Yang et al., ",
+           {
+            "t": "a",
+            "href": "https://research.nvidia.com/labs/srl/projects/astranomy/",
+            "c": [
+             {
+              "t": "em",
+              "c": [
+               "Astranomy"
+              ]
+             }
+            ]
+           },
+           " (2026)."
+          ]
+         },
+         " Astra was not, as far as anyone outside OpenAI is concerned, trained on robot data, yet it outperformed specialist RFMs on manipulation tasks."
+        ]
+       },
+       {
+        "t": "p",
+        "c": [
+         "Controlling robots directly is the most visible change, but it’s far from the only one. A model that reasons well about space is useful at every layer of the robot learning stack. It can judge how well a rollout is going, produce the corrections a failing policy needs, choose which data to collect next, and build the environments a policy trains in. As our golf cart showed, it can even design the experiment itself. Each of these is a research direction that was out of reach a year ago.",
+         {
+          "t": "note",
+          "n": 10,
+          "c": [
+           "Google DeepMind’s ",
+           {
+            "t": "a",
+            "href": "https://developers.googleblog.com/gemini-4-argon-for-robotics/",
+            "c": [
+             {
+              "t": "em",
+              "c": [
+               "Gemini 4 Argon for Robotics"
+              ]
+             }
+            ]
+           },
+           " (2026) walks through several of these. Argon watches a teleoperation episode and rebuilds it as a MuJoCo scene, tuning the simulation until its contacts match the real recording. It steers a video world model by checking each rollout and rewriting its next prompt, and it drives real hardware directly, at one point cutting its own pick-and-place time on an SO-101 arm from 58.9 to 17.4 seconds over three attempts. The catch is speed. Google publishes no latency figure, and the model card warns of slowness and timeouts, which is why frontier models currently do best directing a faster policy rather than replacing it (see the aside below)."
+          ]
+         },
+         " We think the field still underestimates how much these models can unlock when used creatively, and because most of this work needs API access rather than model weights, a small group can pursue it."
+        ]
+       },
+       {
+        "t": "aside",
+        "title": [
+         "On the ennui of the robot learning community"
+        ],
+        "c": [
+         {
+          "t": "p",
+          "c": [
+           "This year’s CoRL made the field’s reckoning with LLMs as policies undeniable. Until GPT-6 Astra was released two months earlier, the consensus path to generalist robots meant data collection, model training, and reinforcement learning, and a whole industry had grown up around VLAs and world action models to support it. Few foresaw that a frontier language model could simply drive the robot itself, or that its very first attempt would already beat the status quo on many tasks. Anthropic’s newest model came out mid-conference and scored higher still. With that, a nihilistic curtain fell over the community. Everyone can tell robot learning is about to change dramatically, but no one knows how, or which of the old techniques will survive [",
+           {
+            "t": "a",
+            "href": "https://generalrobots.substack.com/p/notes-from-corl-part-2-wild-uncertainty",
+            "c": [
+             "Holson"
+            ]
+           },
+           "]. As Dr. Fei-Fei Li said in the keynote, “We have to be intellectually honest: the results we are seeing are breathtaking.”"
+          ]
+         },
+         {
+          "t": "p",
+          "c": [
+           "Personally, I’m not troubled by these models. Quite the opposite: they profoundly excite me, and they’re the very reason I believe an endeavor like Cambrian can have such an impact on robotics. Dr. Jim Fan of NVIDIA’s GEAR Lab put it well in his talk: robotics is no longer an elitist sport. He walked through the ways Astra can work with GR00T 2, NVIDIA’s newly released world action model. Astra can paint guidance directly onto the robot’s camera view, step in to correct its actions mid-task, or call it as one skill in a library alongside code it writes itself. Working together, the two completed a long assembly task that Fan said he couldn’t have imagined before 2027, and he was clear that neither could have done it alone.",
+           {
+            "t": "note",
+            "n": 11,
+            "c": [
+             "In his ",
+             {
+              "t": "a",
+              "href": "https://www.humanoidsdaily.com/news/nvidia-gr00t-2-world-action-model-corl-2026",
+              "c": [
+               "CoRL keynote"
+              ]
+             },
+             ", Fan showed that when Astra guides GR00T 2 by marking up its camera view with what to grasp and where to place it, GR00T 2’s success on a YAM arm rises from 40% to 92%. The assembly ran through ",
+             {
+              "t": "a",
+              "href": "https://research.nvidia.com/labs/gear/aspire/",
+              "c": [
+               "ASPIRE"
+              ]
+             },
+             ", an agent harness in which Astra watches GR00T 2 work and steps in with code skills it wrote itself when a part drops or progress stalls. Over 100 attempts per toy at assembling a toy plane, a tractor, and a Hot Wheels car from piles of loose parts, GR00T 2 alone succeeded 78% of the time after fine-tuning on demonstrations and corrections. With Astra watching, it succeeded 97% of the time ",
+             {
+              "t": "a",
+              "href": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf",
+              "c": [
+               "[NVIDIA]"
+              ]
+             },
+             "."
+            ]
+           },
+           " The old techniques are becoming components a frontier model can orchestrate. As Fan put it, frontier models lower the barrier to entry for robotics and raise its ceiling. I agree with him, and I wholeheartedly believe that a Cambrian explosion is coming. I encourage researchers to see this as a moment of unprecedented opportunity and to use these models to accelerate their research, rather than treat them as a bitter pill to swallow."
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "c": [
+         {
+          "t": "strong",
+          "c": [
+           "A robotics ecosystem has formed around us."
+          ]
+         },
+         " Most experiments no longer require training a model from scratch. Open-weight robot models like ",
+         {
+          "t": "math",
+          "tex": "\\pi_{0.5}"
+         },
+         " and GR00T 2, along with open-source language models, give a small group a strong starting point.",
+         {
+          "t": "note",
+          "n": 12,
+          "c": [
+           "Physical Intelligence has released ",
+           {
+            "t": "math",
+            "tex": "\\pi_0"
+           },
+           " and ",
+           {
+            "t": "math",
+            "tex": "\\pi_{0.5}"
+           },
+           " as ",
+           {
+            "t": "a",
+            "href": "https://github.com/Physical-Intelligence/openpi",
+            "c": [
+             "openpi"
+            ]
+           },
+           ", and at CoRL, NVIDIA’s GEAR Lab open-sourced most of its robotics stack: SimFoundry, which turns real scenes into physically validated simulations; ASPIRE, which lets a frontier model write and reuse its own skills; Flora, which labels and scores robot data at about a 125th of Astra’s cost; 100,000 hours of human demonstrations; and blueprints for its UMI and DexUMI rigs. GR00T 2’s weights, its frontier WAM, will release in December [",
+           {
+            "t": "a",
+            "href": "https://www.humanoidsdaily.com/news/nvidia-gr00t-2-world-action-model-corl-2026",
+            "c": [
+             "Humanoids Daily"
+            ]
+           },
+           "]. On the language side, Tang et al. trained an open Qwen3.8-27B to control robots with reinforcement learning alone and released ",
+           {
+            "t": "a",
+            "href": "https://github.com/mit-han-lab/pear",
+            "c": [
+             "PEAR"
+            ]
+           },
+           ", the system that trained it, so anyone can now do the same on open weights."
+          ]
+         },
+         " The same is true for hardware. A capable research arm now costs a few thousand dollars, roughly a tenth of what research arms cost a few years ago.",
+         {
+          "t": "note",
+          "n": 13,
+          "c": [
+           "I2RT’s ",
+           {
+            "t": "a",
+            "href": "https://i2rt.com/products/yam-pro-6-dof-arm-copy",
+            "c": [
+             "YAM Pro"
+            ]
+           },
+           " lists at $3,499, and AgileX’s PiPER at about $2,000. A few years ago, the standard arms in university manipulation labs were Franka’s Research 3, at around $30,000, and Universal Robots’ UR7e, at around $38,000 [",
+           {
+            "t": "a",
+            "href": "https://www.roboticscenter.ai/guides/robot-arm-pricing-2026",
+            "c": [
+             "Robotics Center"
+            ]
+           },
+           ", ",
+           {
+            "t": "a",
+            "href": "https://robotsourced.com/robots/cobots/ur7e/",
+            "c": [
+             "RobotSourced"
+            ]
+           },
+           "]."
+          ]
+         },
+         " Whole companies now specialize in a single layer of the stack, like Rerun for robot data infrastructure, Modal for compute, and PCBWay for circuit boards. We also have the good fortune of being at Stanford. We can do our work inside labs like ILIAD and REAL, alongside the researchers who built much of the field, and learn from pioneers like Dorsa Sadigh, Shuran Song, and Marco Pavone, all while moving at the speed of a small, student-run group."
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Together, these mean that testing a new idea now costs a fraction of what it did even a few months ago. Directions that once needed a well-funded lab and years of infrastructure are now within reach of a small group with a good idea and the will to pursue it. This is what the start of an explosion looks like. When trying something new gets this cheap, far more things get tried, by far more people, and variety follows. I expect robots to diversify the way animals once did, into many form factors and thousands of hands, each fit for its own work."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "That is why I’m starting Cambrian, a student-run robotics lab at Stanford. We’re a small group of Stanford engineers and roboticists exploring ideas that are newly within reach, and most of us also do research in labs like ",
+      {
+       "t": "a",
+       "href": "https://iliad.stanford.edu/",
+       "c": [
+        "ILIAD"
+       ]
+      },
+      ", ",
+      {
+       "t": "a",
+       "href": "https://real.stanford.edu/",
+       "c": [
+        "REAL"
+       ]
+      },
+      ", and ",
+      {
+       "t": "a",
+       "href": "https://hazyresearch.stanford.edu/",
+       "c": [
+        "Hazy Research"
+       ]
+      },
+      ". Cambrian isn’t a company, and it isn’t a faculty-led lab. It’s a place for students to pursue their own research bets, free of commercial pressure. We believe this work will ultimately matter in manufacturing, logistics, healthcare, scientific labs, agriculture, and much more."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The rest of this essay is composed of three parts. The first explains why student-led research bets fit neither a traditional academic lab nor a company. The second describes our research philosophy and the three directions we’re most excited about. The third describes the lab we’re building to pursue them."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "n": 1,
+     "c": [
+      "Andrew Parker first proposed this “light switch” hypothesis in ",
+      {
+       "t": "a",
+       "href": "https://doi.org/10.1098/rspb.1998.0385",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Colour in Burgess Shale Animals and the Effect of Light on Evolution in the Cambrian"
+         ]
+        }
+       ]
+      },
+      " (1998), and developed it at length in ",
+      {
+       "t": "em",
+       "c": [
+        "In the Blink of an Eye"
+       ]
+      },
+      " (2003), the book Pratt himself cites."
+     ]
+    },
+    {
+     "n": 2,
+     "c": [
+      "Pratt, ",
+      {
+       "t": "a",
+       "href": "https://doi.org/10.1257/jep.29.3.51",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Is a Cambrian Explosion Coming for Robotics?"
+         ]
+        }
+       ]
+      },
+      " (2015), an essay for the ",
+      {
+       "t": "em",
+       "c": [
+        "Journal of Economic Perspectives"
+       ]
+      },
+      ". Pratt pointed out that the base technologies robots depend on, particularly “computing, data storage, and communications,” had been improving exponentially and were becoming widely accessible through wireless networks and the cloud."
+     ]
+    },
+    {
+     "n": 3,
+     "c": [
+      "Moravec’s paradox is the observation that the easy things for humans, like recognizing a face, are hard for machines, and the hard things for humans, like chess, are easy for machines. Deep learning has been loosening the paradox ever since neural nets learned to recognize objects in the early 2010s, and today a single model can look at a scene and control a robot within it. Moravec, ",
+      {
+       "t": "em",
+       "c": [
+        "Mind Children"
+       ]
+      },
+      " (1988)."
+     ]
+    },
+    {
+     "n": 4,
+     "c": [
+      "Two members of OpenAI’s team recently used GPT-6 Astra to design a small device for talking to Codex in under a week. Astra produced the enclosure, designed the circuit board, and firmware without human edits. OpenAI, ",
+      {
+       "t": "a",
+       "href": "https://openai.com/index/accelerating-engineering-for-the-physical-world/",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Accelerating Engineering for the Physical World"
+         ]
+        }
+       ]
+      },
+      " (2026)."
+     ]
+    },
+    {
+     "n": 5,
+     "c": [
+      "The cart was built by Felipe Barbosa, Alex Kim, Georg von Manstein, Ethan Goodhart, and me, and it is open-sourced at ",
+      {
+       "t": "a",
+       "href": "https://github.com/autonomous-golf-cart/autonomousn-golf-cart",
+       "c": [
+        "github.com/autonomous-golf-cart"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "n": 6,
+     "c": [
+      "Now that software is free, the nature of building robotics has changed. Measuring the steering wheel’s true angle meant designing and mounting an involved hall-effect sensor to read it. Instead, I spent one long night recording how far the wheel strayed from its target, and Codex trained a small MLP to predict it. It worked perfectly. ",
+      {
+       "t": "em",
+       "c": [
+        "Comparatively simple hardware is now all you need."
+       ]
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "c": [
+      "Google’s project began in January 2009 with about fifteen veterans of the DARPA challenges, and that December its cars drove their first 100-mile route without human intervention. Each car carried a $75,000 lidar, and by 2015 the project had spent $1.1 billion [",
+      {
+       "t": "a",
+       "href": "https://waymo.com/blog/2020/04/in-the-drivers-seat-1000-mile-challenge/",
+       "c": [
+        "Waymo"
+       ]
+      },
+      ", ",
+      {
+       "t": "a",
+       "href": "https://spectrum.ieee.org/cars-that-think/transportation/self-driving/google-has-spent-over-11-billion-on-selfdriving-tech",
+       "c": [
+        "Harris"
+       ]
+      },
+      "]."
+     ]
+    },
+    {
+     "n": 8,
+     "c": [
+      "In fact, within a single month this August, three frontier robotics labs independently claimed to have reached the “GPT-3 moment” for robotics [",
+      {
+       "t": "a",
+       "href": "https://x.com/DynaRobotics/status/2086856327150858298",
+       "c": [
+        "Dyna"
+       ]
+      },
+      ", ",
+      {
+       "t": "a",
+       "href": "https://x.com/GeneralistAI/status/2090161945307664621",
+       "c": [
+        "Generalist"
+       ]
+      },
+      ", ",
+      {
+       "t": "a",
+       "href": "https://x.com/deepakpathak/status/2092301486449725586",
+       "c": [
+        "Skild"
+       ]
+      },
+      "]. Read charitably, they’re suggesting that their models are few-shot learners, meaning that they can perform tasks never before seen with a few examples, similar to how GPT-3 could learn from examples in-context. This unlocks the ability to teach robots new skills quickly, long after the policy has finished training."
+     ]
+    },
+    {
+     "n": 9,
+     "c": [
+      "NVIDIA tested GPT-6 Astra, with no robot-policy finetuning, on RoboLab-120, a benchmark of 120 simulated manipulation tasks. Driving the arm directly, it succeeded 66% of the time, and 75% in an agentic setup, against 37% for NVIDIA’s own Cosmos3-Nano-Policy and 28% for ",
+      {
+       "t": "math",
+       "tex": "\\pi_{0.5}"
+      },
+      ", though each call took around 19 seconds. Yang et al., ",
+      {
+       "t": "a",
+       "href": "https://research.nvidia.com/labs/srl/projects/astranomy/",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Astranomy"
+         ]
+        }
+       ]
+      },
+      " (2026)."
+     ]
+    },
+    {
+     "n": 10,
+     "c": [
+      "Google DeepMind’s ",
+      {
+       "t": "a",
+       "href": "https://developers.googleblog.com/gemini-4-argon-for-robotics/",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Gemini 4 Argon for Robotics"
+         ]
+        }
+       ]
+      },
+      " (2026) walks through several of these. Argon watches a teleoperation episode and rebuilds it as a MuJoCo scene, tuning the simulation until its contacts match the real recording. It steers a video world model by checking each rollout and rewriting its next prompt, and it drives real hardware directly, at one point cutting its own pick-and-place time on an SO-101 arm from 58.9 to 17.4 seconds over three attempts. The catch is speed. Google publishes no latency figure, and the model card warns of slowness and timeouts, which is why frontier models currently do best directing a faster policy rather than replacing it (see the aside below)."
+     ]
+    },
+    {
+     "n": 11,
+     "c": [
+      "In his ",
+      {
+       "t": "a",
+       "href": "https://www.humanoidsdaily.com/news/nvidia-gr00t-2-world-action-model-corl-2026",
+       "c": [
+        "CoRL keynote"
+       ]
+      },
+      ", Fan showed that when Astra guides GR00T 2 by marking up its camera view with what to grasp and where to place it, GR00T 2’s success on a YAM arm rises from 40% to 92%. The assembly ran through ",
+      {
+       "t": "a",
+       "href": "https://research.nvidia.com/labs/gear/aspire/",
+       "c": [
+        "ASPIRE"
+       ]
+      },
+      ", an agent harness in which Astra watches GR00T 2 work and steps in with code skills it wrote itself when a part drops or progress stalls. Over 100 attempts per toy at assembling a toy plane, a tractor, and a Hot Wheels car from piles of loose parts, GR00T 2 alone succeeded 78% of the time after fine-tuning on demonstrations and corrections. With Astra watching, it succeeded 97% of the time ",
+      {
+       "t": "a",
+       "href": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf",
+       "c": [
+        "[NVIDIA]"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "n": 12,
+     "c": [
+      "Physical Intelligence has released ",
+      {
+       "t": "math",
+       "tex": "\\pi_0"
+      },
+      " and ",
+      {
+       "t": "math",
+       "tex": "\\pi_{0.5}"
+      },
+      " as ",
+      {
+       "t": "a",
+       "href": "https://github.com/Physical-Intelligence/openpi",
+       "c": [
+        "openpi"
+       ]
+      },
+      ", and at CoRL, NVIDIA’s GEAR Lab open-sourced most of its robotics stack: SimFoundry, which turns real scenes into physically validated simulations; ASPIRE, which lets a frontier model write and reuse its own skills; Flora, which labels and scores robot data at about a 125th of Astra’s cost; 100,000 hours of human demonstrations; and blueprints for its UMI and DexUMI rigs. GR00T 2’s weights, its frontier WAM, will release in December [",
+      {
+       "t": "a",
+       "href": "https://www.humanoidsdaily.com/news/nvidia-gr00t-2-world-action-model-corl-2026",
+       "c": [
+        "Humanoids Daily"
+       ]
+      },
+      "]. On the language side, Tang et al. trained an open Qwen3.8-27B to control robots with reinforcement learning alone and released ",
+      {
+       "t": "a",
+       "href": "https://github.com/mit-han-lab/pear",
+       "c": [
+        "PEAR"
+       ]
+      },
+      ", the system that trained it, so anyone can now do the same on open weights."
+     ]
+    },
+    {
+     "n": 13,
+     "c": [
+      "I2RT’s ",
+      {
+       "t": "a",
+       "href": "https://i2rt.com/products/yam-pro-6-dof-arm-copy",
+       "c": [
+        "YAM Pro"
+       ]
+      },
+      " lists at $3,499, and AgileX’s PiPER at about $2,000. A few years ago, the standard arms in university manipulation labs were Franka’s Research 3, at around $30,000, and Universal Robots’ UR7e, at around $38,000 [",
+      {
+       "t": "a",
+       "href": "https://www.roboticscenter.ai/guides/robot-arm-pricing-2026",
+       "c": [
+        "Robotics Center"
+       ]
+      },
+      ", ",
+      {
+       "t": "a",
+       "href": "https://robotsourced.com/robots/cobots/ur7e/",
+       "c": [
+        "RobotSourced"
+       ]
+      },
+      "]."
+     ]
+    }
+   ],
+   "anchors": []
+  },
+  {
+   "slug": "bureaucracy",
+   "label": "I. Bureaucracy, resources, and the bottom line",
+   "title": "I. Bureaucracy, resources, and the bottom line",
+   "blocks": [
+    {
+     "t": "p",
+     "c": [
+      "Today, pursuing robotics research entails joining one of two very different kinds of organizations. Academia offers brilliant people and diversity of thought, but research follows the direction the lab has set, compute is scarce, and even relatively inexpensive components require approval and can take weeks to source. Industry is rich with resources and, depending on where you work, offers exceptional talent, but all research must eventually answer to the bottom line. We see ourselves as existing at the intersection of the two. We stay inside Stanford and keep the best of academia, its people and its freedom from the need to monetize, while moving at the pace of a nimble startup.",
+      {
+       "t": "note",
+       "n": 14,
+       "c": [
+        "I want to clarify that robotics research doesn’t require the hundreds of millions that these companies raise. Their valuations are a function of needing to deploy robots and commercialize them. This infrastructure is expensive and is what necessitates their massive war chests. This is why transformational robotics research can be done with an academic budget. ALOHA and UMI, two of the field’s most influential data-collection rigs, were both academic projects [",
+        {
+         "t": "a",
+         "href": "https://arxiv.org/abs/2304.13705",
+         "c": [
+          "Zhao et al."
+         ]
+        },
+        ", ",
+        {
+         "t": "a",
+         "href": "https://arxiv.org/abs/2402.10329",
+         "c": [
+          "Chi et al."
+         ]
+        },
+        "]."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "on-academia",
+     "c": [
+      "On academia"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "I’ll speak from my experience in Stanford’s labs and what I’ve heard from friends, though I suspect this argument translates fairly well to other elite institutions involved in robot learning research. The most valuable thing about academia is its people. Stanford has a dense ecosystem of labs, professors, and PhDs whose years of experience have given them real taste for which ideas will work. This allows for productive cross-pollination: PhDs often have co-advisors, and students routinely write papers with other labs simply because they admire each other’s work.",
+      {
+       "t": "note",
+       "n": 15,
+       "c": [
+        "Many of the field’s most influential papers came from these collaborations. OpenVLA, from Finn’s, Sadigh’s, and Liang’s labs, became the base model much of the field fine-tunes and builds on [",
+        {
+         "t": "a",
+         "href": "https://arxiv.org/abs/2406.09246",
+         "c": [
+          "Kim et al."
+         ]
+        },
+        "], and DexCap, from Fei-Fei Li’s and Karen Liu’s labs, made it possible to learn dexterous skills with a hand end-effector from a portable motion-capture glove [",
+        {
+         "t": "a",
+         "href": "https://arxiv.org/abs/2403.07788",
+         "c": [
+          "Wang et al."
+         ]
+        },
+        "]. More recently, Play2Perfect, from Bohg’s and Liu’s labs, was a Best Paper finalist at CoRL 2026 [",
+        {
+         "t": "a",
+         "href": "https://arxiv.org/abs/2606.26428",
+         "c": [
+          "Lum et al."
+         ]
+        },
+        "]."
+       ]
+      },
+      " Academia also frees you from the pressure to commercialize, though this cuts both ways. Monetization forces you to work toward ideas that are viable, and later, scalable, which often leads to better results.",
+      {
+       "t": "note",
+       "n": 16,
+       "c": [
+        "As Chelsea Finn puts it, “in a world where scale is important, simple ideas have more impact because they can be scaled.” Yet the ideas industry scales often stand on academic work done with no product in sight. AlphaFold, she notes, built closely on CASP, a twenty-year academic effort to assess protein structure prediction. Finn, ",
+        {
+         "t": "a",
+         "href": "https://cs224r.stanford.edu/slides/18_cs224r_frontiers_how_to_research_2026.pdf",
+         "c": [
+          {
+           "t": "em",
+           "c": [
+            "Frontiers of Deep RL and How to Do Research"
+           ]
+          }
+         ]
+        },
+        ", CS224R Lecture 18 (2026)."
+       ]
+      },
+      " We believe the right objective is to keep the discipline of making something work without the narrowing effect of making something sell."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The system works well, but it leaves much to be desired in resources and speed, especially for ambitious undergrads. As an undergrad, you mostly contribute to a graduate student’s thesis, within the direction their principal investigator (PI) has set, and rarely get to pursue your own, particularly if it needs resources not already available in the lab. You work with the lab’s existing equipment, which is shared, in high demand, and sometimes old. Every part, cheap and expensive, must first be approved by a lab manager. When working on the golf cart and a part bottlenecked our progress, we’d DoorDash it and have it within the next hour. Worst case, Amazon next-day. Academic labs afford no such luxury, and a missing part can stall a project for weeks. Most critically, academia has yet to embrace frontier AI. Access to frontier language models is becoming imperative in research, and will define which research directions become valuable and which become obsolete. Currently, Stanford provides basic Claude and ChatGPT subscriptions, but frontier models are token-hungry, and the usage limits push researchers toward less capable models. A $200 Claude plan seems expensive, but it provides around $12,000 a month in API-equivalent usage,",
+      {
+       "t": "note",
+       "n": 17,
+       "c": [
+        "SemiAnalysis’s October 2026 estimate for Opus 5.5 on an agentic workload. Independent measurements range from about $7,000 to $15,000 a month, depending mostly on how much of the usage is cache reads."
+       ]
+      },
+      " and its cost pales next to the research it accelerates."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Cambrian is meant to complement this system. Our members keep their places in their labs and bring what they learn at Cambrian back to them."
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "on-industry",
+     "c": [
+      "On industry"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Industry is built around a different goal than academic and independent labs, and its ability to scale follows from that goal. Scale and, depending on where you work, talent are industry’s quintessential advantages. In robotics, scale means three things: compute, operations (which make massive data collection possible), and access to the weights of frontier models like Astra. These exist because industry research must not only work but also provide shareholder value. None of them are requirements for the work we want to do at Cambrian, and, as we described above, their costs have been cut sharply by frontier AI, which amortizes much of the expense, and by how much is now open source. Broadly, there are two kinds of companies you can join in robotics. Intelligence companies sell access to their robot foundation models as a service, like Physical Intelligence and, increasingly, OpenAI and Anthropic. Product companies build a robotic system for a particular vertical, like Sunday for homes and Dyna for hospitality. Intelligence companies leave more room for high-alpha research bets, but both confine you, either to one company’s view of which approach will win or to a particular product your research may not align with."
+     ]
+    },
+    {
+     "t": "aside",
+     "title": [
+      "Selling yourself obsolete"
+     ],
+     "c": [
+      {
+       "t": "p",
+       "c": [
+        "There is a third kind of company, the infrastructure company, that will play a significant role in the robot economy. It sells its services to the other two, and plays the proverbial picks-and-shovels stand in this gold rush. These companies arise from the data bottleneck and the deployment difficulties inherent in scaling robotics. On the data front, their main job is to keep the novelty pump running,",
+        {
+         "t": "note",
+         "n": 18,
+         "c": [
+          "The term ",
+          {
+           "t": "em",
+           "c": [
+            "novelty pump"
+           ]
+          },
+          " is Kyle Vedder’s, from ",
+          {
+           "t": "a",
+           "href": "https://vedder.io/misc/novelty_pump.html",
+           "c": [
+            {
+             "t": "em",
+             "c": [
+              "Cargo Cults, Data Flywheels, and Novelty Pumps"
+             ]
+            }
+           ]
+          },
+          ". He argues that deployment data doesn’t compound on its own, and that novelty must be deliberately generated by an operations team, at constant cost."
+         ]
+        },
+        " collecting data on the tasks and environments that today’s models still fail at. The difficulty with this, and with every data play for that matter, is what I call the novelty paradox. You sell a lab the data it needs to master a task, and once its model has learned that task, your data is obsolete, because a model that can already do something no longer needs examples of it. To stay in business, you must keep finding scenarios the models can’t yet handle, and with every sale you effectively eat away at the very frontier you sell from."
+       ]
+      },
+      {
+       "t": "p",
+       "c": [
+        "I think every robotics company should ask itself: if robot foundation models are “solved,” are we better or worse off? Do we still have a business? The companies that succeed will be the ones that can use better models to grow their businesses exponentially. Product companies are the perfect example, since the product or service they provide gets far better with a more capable model.",
+        {
+         "t": "note",
+         "n": 19,
+         "c": [
+          "This is exactly the perspective of Dyna’s CEO, Lindon Gao, who discusses it ",
+          {
+           "t": "a",
+           "href": "https://youtu.be/WKesYEIXOxg?t=1530",
+           "c": [
+            "at 25:30 in this interview"
+           ]
+          },
+          "."
+         ]
+        },
+        " For infrastructure companies, it would mean their data business collapses,",
+        {
+         "t": "note",
+         "n": 20,
+         "c": [
+          "Whether it does depends largely on whether the sim-to-real gap persists. Today, training in simulation is hard because modeling the vast diversity of real environments is hard, and a simulator’s states and transitions are fundamentally different from the real world’s. I don’t think this will last long. The bottleneck is building good simulators and accurately converting real environments into simulated ones, and frontier models are already good at both, as Argon’s real-to-sim pipeline shows. More powerful world models will close the gap further. Even so, the novelty paradox means that perfectly realistic simulation isn’t enough, since you still need to generate the long tail of scenarios that only appear in deployment. If the gap does persist, large teleoperation and DAgger-style correction fleets generating novel data become imperative."
+         ]
+        },
+        " and that deployment infrastructure is where the money is. However, I think the arrival of an immensely capable RFM will drive demand for robot infrastructure to new heights, since the value a robot can provide through deployment will no longer be limited to the few tasks it was trained for."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "This is not to say these companies aren’t phenomenal research factories. They are, and I profoundly admire them. Nor does Cambrian exist as a replacement for them, as if researchers had to choose one or the other. Quite the contrary: their strengths are part of why we believe a space like Cambrian would be so valuable. We hope to work with industry to take what works at Cambrian to the next level of scale. We also hope our members go on to play key roles in industry, whether after they graduate or through internships along the way."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "n": 14,
+     "c": [
+      "I want to clarify that robotics research doesn’t require the hundreds of millions that these companies raise. Their valuations are a function of needing to deploy robots and commercialize them. This infrastructure is expensive and is what necessitates their massive war chests. This is why transformational robotics research can be done with an academic budget. ALOHA and UMI, two of the field’s most influential data-collection rigs, were both academic projects [",
+      {
+       "t": "a",
+       "href": "https://arxiv.org/abs/2304.13705",
+       "c": [
+        "Zhao et al."
+       ]
+      },
+      ", ",
+      {
+       "t": "a",
+       "href": "https://arxiv.org/abs/2402.10329",
+       "c": [
+        "Chi et al."
+       ]
+      },
+      "]."
+     ]
+    },
+    {
+     "n": 15,
+     "c": [
+      "Many of the field’s most influential papers came from these collaborations. OpenVLA, from Finn’s, Sadigh’s, and Liang’s labs, became the base model much of the field fine-tunes and builds on [",
+      {
+       "t": "a",
+       "href": "https://arxiv.org/abs/2406.09246",
+       "c": [
+        "Kim et al."
+       ]
+      },
+      "], and DexCap, from Fei-Fei Li’s and Karen Liu’s labs, made it possible to learn dexterous skills with a hand end-effector from a portable motion-capture glove [",
+      {
+       "t": "a",
+       "href": "https://arxiv.org/abs/2403.07788",
+       "c": [
+        "Wang et al."
+       ]
+      },
+      "]. More recently, Play2Perfect, from Bohg’s and Liu’s labs, was a Best Paper finalist at CoRL 2026 [",
+      {
+       "t": "a",
+       "href": "https://arxiv.org/abs/2606.26428",
+       "c": [
+        "Lum et al."
+       ]
+      },
+      "]."
+     ]
+    },
+    {
+     "n": 16,
+     "c": [
+      "As Chelsea Finn puts it, “in a world where scale is important, simple ideas have more impact because they can be scaled.” Yet the ideas industry scales often stand on academic work done with no product in sight. AlphaFold, she notes, built closely on CASP, a twenty-year academic effort to assess protein structure prediction. Finn, ",
+      {
+       "t": "a",
+       "href": "https://cs224r.stanford.edu/slides/18_cs224r_frontiers_how_to_research_2026.pdf",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Frontiers of Deep RL and How to Do Research"
+         ]
+        }
+       ]
+      },
+      ", CS224R Lecture 18 (2026)."
+     ]
+    },
+    {
+     "n": 17,
+     "c": [
+      "SemiAnalysis’s October 2026 estimate for Opus 5.5 on an agentic workload. Independent measurements range from about $7,000 to $15,000 a month, depending mostly on how much of the usage is cache reads."
+     ]
+    },
+    {
+     "n": 18,
+     "c": [
+      "The term ",
+      {
+       "t": "em",
+       "c": [
+        "novelty pump"
+       ]
+      },
+      " is Kyle Vedder’s, from ",
+      {
+       "t": "a",
+       "href": "https://vedder.io/misc/novelty_pump.html",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Cargo Cults, Data Flywheels, and Novelty Pumps"
+         ]
+        }
+       ]
+      },
+      ". He argues that deployment data doesn’t compound on its own, and that novelty must be deliberately generated by an operations team, at constant cost."
+     ]
+    },
+    {
+     "n": 19,
+     "c": [
+      "This is exactly the perspective of Dyna’s CEO, Lindon Gao, who discusses it ",
+      {
+       "t": "a",
+       "href": "https://youtu.be/WKesYEIXOxg?t=1530",
+       "c": [
+        "at 25:30 in this interview"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "n": 20,
+     "c": [
+      "Whether it does depends largely on whether the sim-to-real gap persists. Today, training in simulation is hard because modeling the vast diversity of real environments is hard, and a simulator’s states and transitions are fundamentally different from the real world’s. I don’t think this will last long. The bottleneck is building good simulators and accurately converting real environments into simulated ones, and frontier models are already good at both, as Argon’s real-to-sim pipeline shows. More powerful world models will close the gap further. Even so, the novelty paradox means that perfectly realistic simulation isn’t enough, since you still need to generate the long tail of scenarios that only appear in deployment. If the gap does persist, large teleoperation and DAgger-style correction fleets generating novel data become imperative."
+     ]
+    }
+   ],
+   "anchors": []
+  },
+  {
+   "slug": "early-directions",
+   "label": "II. Early directions and our research philosophy",
+   "title": "II. Early directions and our research philosophy",
+   "blocks": [
+    {
+     "t": "p",
+     "c": [
+      "We’re most excited about three directions, which we’ll pursue largely in parallel, prioritized in the order below. Our approach is heavily influenced by Chelsea Finn’s advice on how to do research, which breaks research into three equally important parts: what to work on, how to do the work, and how to share it."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "On what to work on, we’re of the school of thought that problem-driven research is more fruitful than idea-driven research. Starting from a problem guarantees we’re working on something that matters, even if the best solution looks obvious in hindsight. It also tells us when we are finished. We borrow a term from Sunday Robotics for this, the ",
+      {
+       "t": "em",
+       "c": [
+        "solve"
+       ]
+      },
+      ": a problem that has been solved reliably within a scope declared in advance, not merely demonstrated once.",
+      {
+       "t": "note",
+       "n": 21,
+       "c": [
+        "Sunday Robotics, ",
+        {
+         "t": "em",
+         "c": [
+          "ACT-2 Preview"
+         ]
+        },
+        " (2026)."
+       ]
+      },
+      " On how to do the work, our main rule is to front-load risk. Before building real infrastructure, we run the smallest experiment that tests a direction’s core unknown, which we call ",
+      {
+       "t": "em",
+       "c": [
+        "the minimum viable experiment"
+       ]
+      },
+      " (MVE). This is uncomfortable, because most ideas fail at this stage, but we’d rather learn that an idea doesn’t work in a few days than after several weeks. We also try to create luck by keeping an expansive set of ideas and problems in play. This makes it less painful to drop ideas that show little sign of life, and makes room for those that do. On sharing, our core philosophy is that research is only as valuable as the number of people who learn from it, so we treat distribution as part of the work rather than an afterthought (more on this below)."
+     ]
+    },
+    {
+     "t": "aside",
+     "title": [
+      "Our approach to sharing"
+     ],
+     "c": [
+      {
+       "t": "p",
+       "c": [
+        "We believe that the output of research is knowledge, and if no one learns from it, then there was effectively no output. We share our work in two ways."
+       ]
+      },
+      {
+       "t": "p",
+       "c": [
+        "The first is polished videos on X. When the work is exciting, which it often is, a well-shot video of what it does is the best way we know to reach a massive audience, far beyond what a paper alone would. We saw this firsthand with the golf cart.",
+        {
+         "t": "note",
+         "n": 22,
+         "c": [
+          "My friend Thijs Simonian’s posts are a good example. He gave GPT-6 Astra an SO-101 arm, a paintbrush, and a camera and asked it to ",
+          {
+           "t": "a",
+           "href": "https://x.com/thijs/status/2097339677128982873",
+           "c": [
+            "paint the Golden Gate Bridge"
+           ]
+          },
+          ". The timelapse of it getting better with each attempt drew 5 million views, and an “i want one!” from Sam Altman. Two months later, his ",
+          {
+           "t": "a",
+           "href": "https://x.com/thijs/status/2122416145517117463",
+           "c": [
+            "1:1 recreation of the entire world in Minecraft"
+           ]
+          },
+          ", generated on demand from map data, drew nearly 21 million views and 123,000 likes, and demand crashed the server at launch."
+         ]
+        },
+        " We supplement each video with a thorough paper and writeup,",
+        {
+         "t": "note",
+         "n": 23,
+         "c": [
+          "We admire Physical Intelligence’s ",
+          {
+           "t": "a",
+           "href": "https://www.pi.website/blog/pi0",
+           "c": [
+            {
+             "t": "math",
+             "tex": "\\pi_0"
+            },
+            " post"
+           ]
+          },
+          " and Generalist’s ",
+          {
+           "t": "a",
+           "href": "https://generalistai.com/blog/towards-machines-with-a-thousand-hands",
+           "c": [
+            "Towards Machines with a Thousand Hands"
+           ]
+          },
+          ", which pair strong video with writing a non-specialist can follow, without sacrificing technical depth."
+         ]
+        },
+        " along with open-source code, model weights, and experimental results, all hosted at ",
+        {
+         "t": "a",
+         "href": "https://cambrianresearch.org/",
+         "c": [
+          "cambrianresearch.org"
+         ]
+        },
+        "."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "What follows is a thorough account of each of our three directions. If you’d rather skip ahead to how the lab itself will run, ",
+      {
+       "t": "a",
+       "href": "/the-operation",
+       "c": [
+        "the operation"
+       ]
+      },
+      " has a chapter of its own."
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "tool-use",
+     "c": [
+      "IIa. Unexplored end-effectors and dexterous tool use"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Much of what we admire as human dexterity is really the dexterity of our tools. If anything, the miracle of the human hand is how expansive a toolset it lets us use. We don’t drive screws with our fingertips or whisk eggs with our bare hands. We pick up something built for the job, and for as long as the task lasts, that object effectively becomes our hand. Robot learning has mostly inherited the single end-effector design humans carry. The field has converged on parallel-jaw grippers and dexterous hands,",
+      {
+       "t": "note",
+       "n": 24,
+       "c": [
+        "Kyle Vedder argues in ",
+        {
+         "t": "a",
+         "href": "https://vedder.io/misc/the_case_against_human_hands.html",
+         "c": [
+          {
+           "t": "em",
+           "c": [
+            "The Case Against Human Hands"
+           ]
+          }
+         ]
+        },
+        " that parallel jaws cover most tasks, and that adding arms is cheaper than adding fingers. I agree with the reasoning, though not with the conclusion that it has to be jaws. To me, generalization in manipulation shouldn’t mean operating any tool through one fixed end-effector. It should mean generalizing across end-effectors themselves, whether to ones the robot was never trained on or to uses beyond what a tool was designed for."
+       ]
+      },
+      " and in both cases a tool is something the robot must grasp, hold steady, and operate through its end-effector, which is a great deal of difficulty before any useful work begins. Robots have an option we don’t, which is to swap their hands for something else entirely.",
+      {
+       "t": "note",
+       "n": 25,
+       "c": [
+        "Perhaps my favorite blog post on dexterous end-effectors is Matt Mason’s ",
+        {
+         "t": "a",
+         "href": "https://mtmason.com/the-beetle-roboticists-a-parable/",
+         "c": [
+          {
+           "t": "em",
+           "c": [
+            "The Beetle Roboticists"
+           ]
+          }
+         ]
+        },
+        ". In it, a workshop of beetle roboticists debates what grippers their robots should have. One faction wants vacuum cups, another wants mandibles, and a third wants human hands, so the robots can use human tools. A heckler asks, “If human hands are so great, why do they need all those tools?” Mason, a self-described functionalist, concludes that you should pick whatever design best fits the tasks at hand."
+       ]
+      },
+      " We’d like to take advantage of that, both to widen the range of tools robots can use and to simplify how those tools are designed. Learning to swap end-effectors seems far easier than learning to grasp and operate tools that were made for human hands rather than robot ones."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Generalist recently offered the most convincing evidence we’ve seen that this is a bet worth making. A single model, pretrained across roughly nine thousand end-effector variations, learned to whisk, to tighten bolts with a power screwdriver, and to lower eggs into a pot with tongs, and it adapted when its tool was swapped partway through a task.",
+      {
+       "t": "note",
+       "n": 26,
+       "c": [
+        "Generalist, ",
+        {
+         "t": "a",
+         "href": "https://generalistai.com/blog/towards-machines-with-a-thousand-hands",
+         "c": [
+          {
+           "t": "em",
+           "c": [
+            "Towards Machines with a Thousand Hands"
+           ]
+          }
+         ]
+        },
+        " (2026). This section owes a great deal to that post, down to its metaphor: its closing section is titled “Towards a Cambrian Explosion of Robot Form Factors,” and argues that robots “aren’t locked into the hands they’re born with,” and that the future of robot hands “will look more like a toolbox with a thousand hands.” It even ends by recommending Mason’s parable. The post also measures how novel each tool is by how far fine-tuning moves the model’s weights, from 2.5% to 11.4%. A power screwdriver, it turns out, takes far more re-education than a pair of tongs."
+       ]
+      },
+      " That work remains closed, however, and in its demonstrations it was a person who did the swapping. We plan to draw inspiration from Generalist and build an open framework for turning any human tool into a robot tool, extending the idea in three directions."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The first is how the data gets collected. Consider a cordless drill. In a dexterous hand, operating it means coordinating twenty-odd joints, most of which are busy making sure the drill isn’t dropped.",
+      {
+       "t": "note",
+       "n": 27,
+       "c": [
+        "Recording a hand at that level of detail takes a wearable exoskeleton, as in DexUMI [",
+        {
+         "t": "a",
+         "href": "https://arxiv.org/abs/2505.21864",
+         "c": [
+          "Xu et al."
+         ]
+        },
+        "], whose links are tuned to match a specific robot hand. The alternative is to capture the human hand directly, as DexCap does with a motion-capture glove [",
+        {
+         "t": "a",
+         "href": "https://arxiv.org/abs/2403.07788",
+         "c": [
+          "Wang et al."
+         ]
+        },
+        "]. But human and robot hands differ in size and joint structure, so every demonstration must then be retargeted onto the robot’s hand, and some of the motion is lost in translation."
+       ]
+      },
+      " Mounted directly on the wrist, the same drill reduces to where it is in space and how far its trigger is pulled. What excites us is that a person using the drill produces exactly those quantities. If we track the drill’s pose and sense its trigger, then every hole someone drills becomes a robot demonstration, already expressed in the action space of the robot that will later repeat it, with no robot present during collection and no retargeting from a human hand afterward.",
+      {
+       "t": "note",
+       "n": 28,
+       "c": [
+        "This extends the idea behind UMI, the handheld gripper that records its own pose, from a gripper holding a tool to the tool itself. Picture a cook whose knife, whisk, and spatula each track their own pose and sense how they’re being used. Without changing anything about how they work, the cook would produce hours of robot demonstrations over a single shift, with no glove to wear, no gripper to hold, and no robot in the room."
+       ]
+      },
+      " Any tool can become its own data-collection device this way, which we expect to make data far cheaper for the many tasks that are really about what a tool does to the world."
+     ]
+    },
+    {
+     "t": "figure",
+     "n": 1,
+     "src": "/figures/figure_1.png",
+     "width": 2000,
+     "height": 1125,
+     "caption": [
+      "Three ways to capture demonstration trajectories for drilling. ",
+      {
+       "t": "em",
+       "c": [
+        "Left:"
+       ]
+      },
+      " existing interfaces instrument the hand, either with an exoskeleton glove that measures every finger joint (top, DexUMI-style) or with a handheld gripper that grasps the tool (bottom, UMI-style). ",
+      {
+       "t": "em",
+       "c": [
+        "Right:"
+       ]
+      },
+      " ours instruments the tool itself, so a bare hand suffices and each demonstration reduces to the tool’s pose and its trigger."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The second is reinforcement learning, where the same simplification should pay off again. Much of what makes dexterous RL hard is the grasp itself,",
+      {
+       "t": "note",
+       "n": 29,
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Play2Perfect"
+         ]
+        },
+        " (Lum, Kedia, Liu, and Bohg, CoRL 2026) finds that RL for precise assembly with a multi-fingered hand stalls when trained from scratch, and succeeds once the policy has first learned in-hand manipulation through play."
+       ]
+      },
+      " and a policy that never has to hold its tool can spend all of its exploration on learning to use it well."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The third is autonomy, and it’s where most of our hardware effort has gone. We’ve designed a small coupling whose tool side is a passive printed plug costing a dollar or two, and whose robot side locks onto it with a single pulse of current, with no springs, no motor, and no power needed to stay locked.",
+      {
+       "t": "note",
+       "n": 30,
+       "c": [
+        "This is an early version of the design. Its CAD and STL files are ",
+        {
+         "t": "a",
+         "href": "https://drive.google.com/drive/folders/1SU2Vz7tdkcjyKC1A-3kfB5y7f9Mr9jUO?usp=sharing",
+         "c": [
+          "here"
+         ]
+        },
+        "."
+       ]
+      },
+      " Nothing protrudes from either face while the two come together, so the robot only has to set its wrist down on a tool, and the coupling seats itself before it locks. A tool therefore doesn’t need a rack or a docking station to be picked up, and can sit wherever it was last put down. The same socket fits a handle, so the tool a person collects data with is the very tool the robot later wears. Each tool then gets its own low-level skill, fine-tuned from an open robot foundation model on that handheld data, and a frontier model decides which tool the task calls for, picks it up, and calls on the skill. We will consider this problem a solve when a robot reliably completes a declared set of multi-tool tasks from start to finish without anyone touching it, and when everything needed to reproduce that is public."
+     ]
+    },
+    {
+     "t": "figure",
+     "n": 2,
+     "src": "/figures/figure_2.png",
+     "width": 2000,
+     "height": 817,
+     "caption": [
+      "An early version of our coupling. ",
+      {
+       "t": "em",
+       "c": [
+        "Left:"
+       ]
+      },
+      " the socket on the robot’s wrist and the plug on a soldering iron. ",
+      {
+       "t": "em",
+       "c": [
+        "Right:"
+       ]
+      },
+      " a section through the unlocked halves. Three steel balls on the plug seat on pin pairs in the socket, a kinematic coupling that locates the tool repeatably before anything locks. A coil pulse then lifts the ring magnet and its spider, driving three bolts, tilted ",
+      {
+       "t": "math",
+       "tex": "30^\\circ"
+      },
+      " on diverging axes, into the plug, which traps the tool. The magnet latches against a steel ring, so the lock holds unpowered until a reverse pulse."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "What is still unknown is whether demonstrations recorded in a human hand survive the move to a rigid robot wrist. The pose and the trigger transfer cleanly, but a human arm is compliant and can feel the bit catch, whereas a position-controlled arm can do neither, and we don’t know how much of that difference a policy can absorb."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Should it work, nothing requires the tools to be ones made for human hands. Festo once built a gripper modeled on a chameleon’s tongue, a soft cap that folds itself around whatever it touches,",
+      {
+       "t": "note",
+       "n": 31,
+       "c": [
+        "Festo’s ",
+        {
+         "t": "a",
+         "href": "https://www.festo.com/us/en/e/about-festo/research-and-development/bionic-learning-network/bionic-grippers-and-soft-robots/flexshapegripper-id_33444",
+         "c": [
+          "FlexShapeGripper"
+         ]
+        },
+        " (2015) can pick up several objects of different shapes in a single grasp, which suits jobs like sorting fruit or handling small, irregular parts. Specialized end-effectors matter even more where human hands are a liability. If a robot were performing brain surgery, who’d want chubby human fingers inside their skull? I’d much rather have a precise, tiny end-effector the robot can swap in for the job."
+       ]
+      },
+      " and we suspect a great deal of unexplored territory lies in that direction, in end-effectors that no one would ever have designed for a human hand, but that a robot could simply put on. Robots should have thousands of hands, each with its own advantages and worn only for as long as it's needed."
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "real-time-rl",
+     "c": [
+      "IIb. Real-time reinforcement learning for frontier models"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "A frontier model controlling a robot is a strange kind of policy. It reads a scene, works out what someone meant, and writes itself new skills when its old ones fall short, yet it does all of this from the far end of an API call, with response times far slower than the robot it’s driving. We think one of the most promising enhancements a small group can work on is keeping these models learning from the physical world after they’ve been released, quickly, and with methods that don’t depend on having their weights. With open-weight models, we may now be able to do this on the weights themselves as well."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Some of that learning presumably happens before release. We suspect the frontier labs are post-training their models in simulated robotics environments such as RoboDojo, which makes a great deal of sense, since a simulator can be reset a million times to exactly the same state, and group-based reinforcement learning for reasoning models depends on comparing many attempts from the same start.",
+      {
+       "t": "note",
+       "n": 32,
+       "c": [
+        "Kyle Vedder’s take on the simulator-reset problem: ",
+        {
+         "t": "a",
+         "href": "https://vedder.io/misc/state_of_robot_learning_dec_2025.html",
+         "c": [
+          {
+           "t": "em",
+           "c": [
+            "State of Robot Learning, December 2025"
+           ]
+          }
+         ]
+        },
+        "."
+       ]
+      },
+      " Until very recently, anyone outside those labs was left to divine how well this works from launch videos and the occasional cryptic post. That changed this month, when a group from MIT and its collaborators trained an open-weight 27-billion-parameter reasoning model to control robots using nothing but reinforcement learning in simulation, rewarding it only for finishing the task. It never saw a single demonstration, yet it succeeded in 60% of trials on a real dual-arm robot it had never encountered, where the untrained model succeeded in none, and on LIBERO it came within about six points of GPT-6 Astra at its highest reasoning effort.",
+      {
+       "t": "note",
+       "n": 33,
+       "c": [
+        "Tang et al., ",
+        {
+         "t": "em",
+         "c": [
+          "Training Reasoning Models in Simulation to Natively Use Real Robots"
+         ]
+        },
+        " (2026)."
+       ]
+      },
+      " I find this result enormous, since it means the whole liturgy, from supervised fine-tuning to reinforcement learning on a model’s own weights, can now be explored and studied by anyone outside the frontier labs."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Simulation still leaves a gap, however. Rendering and domain randomization have done a lot to close the perceptual side of the sim-to-real gap, while contact remains much harder to model, which is why policies trained in simulation transfer far more readily to pick-and-place than to insertion or assembly.",
+      {
+       "t": "note",
+       "n": 34,
+       "c": [
+        "Yang et al., ",
+        {
+         "t": "em",
+         "c": [
+          "Direction Matters: Learning Force Direction Enables Sim-to-Real Contact-Rich Manipulation"
+         ]
+        },
+        " (2026), puts the obstacle in exactly these terms."
+       ]
+      },
+      " The lower in the stack a skill sits, the more it depends on precisely that physics. System 1 and system 0 reflexes sit exactly where simulation is least trustworthy, so they’re the skills we’d most like to refine in the real world."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Learning in the real world brings a problem of its own, and robot foundation models and frontier models share it. A policy observes the state ",
+      {
+       "t": "math",
+       "tex": "s_t"
+      },
+      " and samples an action ",
+      {
+       "t": "math",
+       "tex": "a_t \\sim \\pi(\\cdot \\mid s_t)"
+      },
+      ", but if it takes ",
+      {
+       "t": "math",
+       "tex": "d"
+      },
+      " steps to respond, that action is executed in ",
+      {
+       "t": "math",
+       "tex": "s_{t+d}"
+      },
+      ", a state the policy never conditioned on. The result is a state-distribution shift between the states the policy decides in and the states its actions actually meet, and it brings the usual trouble with it, since each slightly stale action can nudge the robot further from anything the policy learned to handle. For a VLA, ",
+      {
+       "t": "math",
+       "tex": "d"
+      },
+      " is a single forward pass, short and fixed. Real-Time EXPO-FT, from ILIAD, where I work, and IRIS, handles it elegantly. The VLA keeps proposing actions, a small policy learns to edit them against the newest observation, and a learned critic chooses among the candidates. With at most ten minutes of real-world experience per task, it raised success on dynamic tasks like keeping a ball balanced on a tilting plate from 42% to 97%.",
+      {
+       "t": "note",
+       "n": 35,
+       "c": [
+        "Dong, Hung, Sadigh, and Finn, ",
+        {
+         "t": "em",
+         "c": [
+          "Reinforcement Learning for Real-Time Vision-Language-Action Policies"
+         ]
+        },
+        " (2026)."
+       ]
+      },
+      " For a reasoning model the same gap is dynamic and wider. The open model above thinks for anywhere from under a thousand to several thousand tokens before each move, which takes roughly one to four seconds even on top-end hardware, so ",
+      {
+       "t": "math",
+       "tex": "d"
+      },
+      " is no longer a constant but a random variable that depends on how hard the model finds the moment.",
+      {
+       "t": "note",
+       "n": 36,
+       "c": [
+        "On a GB300, a round takes about 1.1 s at low reasoning effort and about 4.3 s at the highest."
+       ]
+      },
+      " But this makes sense! People stop to think when a task is difficult, and embodied agents should be able to do the same, so we should not impose a constant generation frequency on robots. The problem then becomes how a robot can keep perceiving while it thinks, as people do. In a still scene the robot can simply wait. In a scene that moves, the policy has to act on an observation of unknown staleness, and we haven’t yet seen work on learning under that kind of delay."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We plan to approach this from both sides of the API. For closed models like GPT-6 Astra, we’ll place a small edit policy and critic between the model and the robot. Residual policies are often treated as a workaround, less satisfying than doing reinforcement learning on the weights themselves,",
+      {
+       "t": "note",
+       "n": 37,
+       "c": [
+        "Chelsea Finn closes her CS224R lecture on ",
+        {
+         "t": "a",
+         "href": "https://cs224r.stanford.edu/slides/17_cs224r_rl_vlas_2026.pdf",
+         "c": [
+          {
+           "t": "em",
+           "c": [
+            "RL for Robot Foundation Models"
+           ]
+          }
+         ]
+        },
+        " (2026) on exactly this note. Residual and latent-space methods, including her own lab’s EXPO-FT, already push VLAs past 95% success on real robots, but they work around the model rather than improve it, which she calls “unsatisfying compared to directly performing RL on VLA weights.” The open problem, in her view, is an online method that efficiently updates the foundation model itself."
+       ]
+      },
+      " but for a model behind an API they are the only kind of learning available, and they have already worked on real hardware.",
+      {
+       "t": "note",
+       "n": 38,
+       "c": [
+        "Ankile et al., ",
+        {
+         "t": "a",
+         "href": "https://arxiv.org/abs/2509.19301",
+         "c": [
+          {
+           "t": "em",
+           "c": [
+            "Residual Off-Policy RL for Finetuning Behavior Cloning Policies"
+           ]
+          }
+         ]
+        },
+        " (2025), freeze the base policy, treat it as a black box, and learn per-step corrections from a sparse binary reward. Real-Time EXPO-FT differs in two ways. Its edit policy acts on the newest observation, so it also corrects for the base model’s latency. And instead of always applying the correction, a learned critic chooses among the base and edited actions, keeping whichever it expects to do best."
+       ]
+      },
+      " For open-weight models we can go further, distilling the corrections a residual discovers back into the model with supervised fine-tuning, or running reinforcement learning on the model directly, and comparing what each approach buys us. Either way, reasoning models gain a way to learn from real-world experience, and with it the ability to take on tasks that are dynamic by nature, where the world keeps moving while the model thinks. In every case the large model keeps doing what it does best, understanding the task and proposing what to do next, while the small one learns from the robot’s own successes and failures to make those proposals land in the world as it actually is."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The open question is how much a small residual can reshape. The edits that keep a ball centered are small by design, and a Gaussian cannot correct a model that has misunderstood the task. We’d like to find where that boundary lies, and the open models give us a way to check our answer, since for them we can compare a residual against changing the weights themselves."
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "multi-robot-collaboration",
+     "c": [
+      "IIc. Multi-robot collaboration with frontier models"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "With an intelligent mind comes the ability to communicate, and not long after, the ability to collaborate. This is the ability we want to imbue in embodied agents. One of the biggest unlocks of strong reasoning models as policies is their ability to plan beyond themselves and work as a team to accomplish a task. Like all good research, these directions build on one another, and collaboration is very much a product of strong reasoning in robot foundation models. It also raises interesting questions about reinforcement learning when several agents must work together toward a single goal. A robot working alongside others has to infer what its collaborators are trying to do, understand its own role within the broader goal, and carry it out. This becomes especially interesting once you consider that these robots may wear different specialized tools. Say, for instance, you task a pair of robots to fix a broken radio. One might hold the circuit board at an angle with its suction-cup hands, while the other uses its soldering iron hand to rejoin a broken wire. Having a partner hold a part just so can put poses within reach that would be kinematically intractable for a robot working alone. This ability opens a world of possibilities, where robots collaborate not only with each other but with other embodied agents, like people! A robot and a person could work together on a task in much the same way two robots do.",
+      {
+       "t": "note",
+       "n": 39,
+       "c": [
+        "I’m personally very inspired by characters like Disney’s ",
+        {
+         "t": "a",
+         "href": "https://www.youtube.com/watch?v=lcYPrMk12zw",
+         "c": [
+          "Baymax"
+         ]
+        },
+        ", for his warmth and his helpfulness, and I love the idea of a robot that feels less like a metallic, foreign tool and more like a gentle presence you’d be glad to have around."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Collaboration among agents has a rich history in the digital world. Agents have learned to cook alongside people in Overcooked, where it became clear that agents trained only with copies of themselves make poor partners for humans.",
+      {
+       "t": "note",
+       "n": 40,
+       "c": [
+        "Carroll et al., ",
+        {
+         "t": "em",
+         "c": [
+          "On the Utility of Learning about Humans for Human-AI Coordination"
+         ]
+        },
+        " (2019)."
+       ]
+      },
+      " Now, frontier models collaborate on real work. Sixteen instances of Claude, coordinating through shared files, recently wrote a C compiler capable of building the Linux kernel. Robotics has done comparatively little of this, and multi-robot collaboration has not yet become a popular research direction, but now that reasoning models are becoming robot foundation models, it is finally within reach. Papers like RoCo have given each robot its own language model and had the robots plan through dialogue,",
+      {
+       "t": "note",
+       "n": 41,
+       "c": [
+        "Mandi et al., ",
+        {
+         "t": "em",
+         "c": [
+          "RoCo: Dialectic Multi-Robot Collaboration with Large Language Models"
+         ]
+        },
+        " (2023)."
+       ]
+      },
+      " and Figure had two humanoids make a bed together with no shared planner and no messages passed between them (though it’s unclear whether these were separate models running concurrently). On its own, however, GPT-6 Astra still fails at most tightly coupled tasks,",
+      {
+       "t": "note",
+       "n": 42,
+       "c": [
+        "CoHuB (2026) reports 70% on CoPouring, 10% on Pouring, and 0% on the other eight tasks."
+       ]
+      },
+      " since they rely on physical coordination that frontier models don’t yet have."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The setup we find most promising is a single model with a copy running on every robot. Each copy controls only its own body and treats its teammates as agents it does not control, known only through what it observes and what they say. This differs from the hive-mind alternative, in which a single policy controls every arm and every embodiment at once. Because every robot runs the same weights, every robot’s experience trains the same model, so the data we collect grows with the size of the team.",
+      {
+       "t": "note",
+       "n": 43,
+       "c": [
+        "CHORUS (2026) found that this kind of weight sharing gives each copy an implicit model of its teammate, and beat a centralized VLA."
+       ]
+      },
+      " The hive mind remains our baseline. Since open-weight reasoning models can now be trained with reinforcement learning, we can run multi-agent RL on the model itself, something the work above didn’t attempt. We also want to avoid the trap of pure self-play, where agents learn conventions that only work with copies of themselves.",
+      {
+       "t": "note",
+       "n": 44,
+       "c": [
+        "Spiced self-play (CoRL 2026) found exactly this with driving policies, whose self-play conventions didn’t hold up with people."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The questions we most want to answer are these. Can one robot hold, brace, or support a piece so that another can work on it? Can a robot work with partners it does not control, including robots it has never trained with and people it has to ask for help? How should a team reward be divided among robots whose contributions do not simply add up, as when one robot’s grip is what lets another’s placement succeed, and can a frontier model judge each robot’s share? And can all of this grow from a single coupled subassembly to many robots building sections at once and joining them?"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We are still deciding on a testbed, and LEGO is our leading candidate. Nearly every brick is the same ABS plastic with standardized geometry, so a single material model calibrated against reality could cover thousands of simulated rollouts. The catch is that bricks clutch with a press fit, and as we discussed in the previous section, simulation models this kind of contact poorly, so our first experiment is a small one comparing real and simulated brick insertion. If simulation holds up, the LEGO Colosseum makes a wonderful long-term target, with more than nine thousand pieces and about forty near-identical wall sections that split naturally into parallel subassemblies.",
+      {
+       "t": "note",
+       "n": 45,
+       "c": [
+        "APEX-MR (RSS 2025) built custom LEGO designs from commercial bricks with two arms, on designs up to 258 bricks, about 35 times smaller than the Colosseum."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We envision a world where a robot is no longer a self-contained machine that must do everything alone, but a member of a team, one that can lend a hand, ask for one, and take on whatever role the moment calls for. We find it hard to imagine a more natural way for robots to enter our homes, labs, and workshops than as collaborators, working beside us and beside each other on things none of us could build alone."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "n": 21,
+     "c": [
+      "Sunday Robotics, ",
+      {
+       "t": "em",
+       "c": [
+        "ACT-2 Preview"
+       ]
+      },
+      " (2026)."
+     ]
+    },
+    {
+     "n": 22,
+     "c": [
+      "My friend Thijs Simonian’s posts are a good example. He gave GPT-6 Astra an SO-101 arm, a paintbrush, and a camera and asked it to ",
+      {
+       "t": "a",
+       "href": "https://x.com/thijs/status/2097339677128982873",
+       "c": [
+        "paint the Golden Gate Bridge"
+       ]
+      },
+      ". The timelapse of it getting better with each attempt drew 5 million views, and an “i want one!” from Sam Altman. Two months later, his ",
+      {
+       "t": "a",
+       "href": "https://x.com/thijs/status/2122416145517117463",
+       "c": [
+        "1:1 recreation of the entire world in Minecraft"
+       ]
+      },
+      ", generated on demand from map data, drew nearly 21 million views and 123,000 likes, and demand crashed the server at launch."
+     ]
+    },
+    {
+     "n": 23,
+     "c": [
+      "We admire Physical Intelligence’s ",
+      {
+       "t": "a",
+       "href": "https://www.pi.website/blog/pi0",
+       "c": [
+        {
+         "t": "math",
+         "tex": "\\pi_0"
+        },
+        " post"
+       ]
+      },
+      " and Generalist’s ",
+      {
+       "t": "a",
+       "href": "https://generalistai.com/blog/towards-machines-with-a-thousand-hands",
+       "c": [
+        "Towards Machines with a Thousand Hands"
+       ]
+      },
+      ", which pair strong video with writing a non-specialist can follow, without sacrificing technical depth."
+     ]
+    },
+    {
+     "n": 24,
+     "c": [
+      "Kyle Vedder argues in ",
+      {
+       "t": "a",
+       "href": "https://vedder.io/misc/the_case_against_human_hands.html",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "The Case Against Human Hands"
+         ]
+        }
+       ]
+      },
+      " that parallel jaws cover most tasks, and that adding arms is cheaper than adding fingers. I agree with the reasoning, though not with the conclusion that it has to be jaws. To me, generalization in manipulation shouldn’t mean operating any tool through one fixed end-effector. It should mean generalizing across end-effectors themselves, whether to ones the robot was never trained on or to uses beyond what a tool was designed for."
+     ]
+    },
+    {
+     "n": 25,
+     "c": [
+      "Perhaps my favorite blog post on dexterous end-effectors is Matt Mason’s ",
+      {
+       "t": "a",
+       "href": "https://mtmason.com/the-beetle-roboticists-a-parable/",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "The Beetle Roboticists"
+         ]
+        }
+       ]
+      },
+      ". In it, a workshop of beetle roboticists debates what grippers their robots should have. One faction wants vacuum cups, another wants mandibles, and a third wants human hands, so the robots can use human tools. A heckler asks, “If human hands are so great, why do they need all those tools?” Mason, a self-described functionalist, concludes that you should pick whatever design best fits the tasks at hand."
+     ]
+    },
+    {
+     "n": 26,
+     "c": [
+      "Generalist, ",
+      {
+       "t": "a",
+       "href": "https://generalistai.com/blog/towards-machines-with-a-thousand-hands",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Towards Machines with a Thousand Hands"
+         ]
+        }
+       ]
+      },
+      " (2026). This section owes a great deal to that post, down to its metaphor: its closing section is titled “Towards a Cambrian Explosion of Robot Form Factors,” and argues that robots “aren’t locked into the hands they’re born with,” and that the future of robot hands “will look more like a toolbox with a thousand hands.” It even ends by recommending Mason’s parable. The post also measures how novel each tool is by how far fine-tuning moves the model’s weights, from 2.5% to 11.4%. A power screwdriver, it turns out, takes far more re-education than a pair of tongs."
+     ]
+    },
+    {
+     "n": 27,
+     "c": [
+      "Recording a hand at that level of detail takes a wearable exoskeleton, as in DexUMI [",
+      {
+       "t": "a",
+       "href": "https://arxiv.org/abs/2505.21864",
+       "c": [
+        "Xu et al."
+       ]
+      },
+      "], whose links are tuned to match a specific robot hand. The alternative is to capture the human hand directly, as DexCap does with a motion-capture glove [",
+      {
+       "t": "a",
+       "href": "https://arxiv.org/abs/2403.07788",
+       "c": [
+        "Wang et al."
+       ]
+      },
+      "]. But human and robot hands differ in size and joint structure, so every demonstration must then be retargeted onto the robot’s hand, and some of the motion is lost in translation."
+     ]
+    },
+    {
+     "n": 28,
+     "c": [
+      "This extends the idea behind UMI, the handheld gripper that records its own pose, from a gripper holding a tool to the tool itself. Picture a cook whose knife, whisk, and spatula each track their own pose and sense how they’re being used. Without changing anything about how they work, the cook would produce hours of robot demonstrations over a single shift, with no glove to wear, no gripper to hold, and no robot in the room."
+     ]
+    },
+    {
+     "n": 29,
+     "c": [
+      {
+       "t": "em",
+       "c": [
+        "Play2Perfect"
+       ]
+      },
+      " (Lum, Kedia, Liu, and Bohg, CoRL 2026) finds that RL for precise assembly with a multi-fingered hand stalls when trained from scratch, and succeeds once the policy has first learned in-hand manipulation through play."
+     ]
+    },
+    {
+     "n": 30,
+     "c": [
+      "This is an early version of the design. Its CAD and STL files are ",
+      {
+       "t": "a",
+       "href": "https://drive.google.com/drive/folders/1SU2Vz7tdkcjyKC1A-3kfB5y7f9Mr9jUO?usp=sharing",
+       "c": [
+        "here"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "n": 31,
+     "c": [
+      "Festo’s ",
+      {
+       "t": "a",
+       "href": "https://www.festo.com/us/en/e/about-festo/research-and-development/bionic-learning-network/bionic-grippers-and-soft-robots/flexshapegripper-id_33444",
+       "c": [
+        "FlexShapeGripper"
+       ]
+      },
+      " (2015) can pick up several objects of different shapes in a single grasp, which suits jobs like sorting fruit or handling small, irregular parts. Specialized end-effectors matter even more where human hands are a liability. If a robot were performing brain surgery, who’d want chubby human fingers inside their skull? I’d much rather have a precise, tiny end-effector the robot can swap in for the job."
+     ]
+    },
+    {
+     "n": 32,
+     "c": [
+      "Kyle Vedder’s take on the simulator-reset problem: ",
+      {
+       "t": "a",
+       "href": "https://vedder.io/misc/state_of_robot_learning_dec_2025.html",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "State of Robot Learning, December 2025"
+         ]
+        }
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "n": 33,
+     "c": [
+      "Tang et al., ",
+      {
+       "t": "em",
+       "c": [
+        "Training Reasoning Models in Simulation to Natively Use Real Robots"
+       ]
+      },
+      " (2026)."
+     ]
+    },
+    {
+     "n": 34,
+     "c": [
+      "Yang et al., ",
+      {
+       "t": "em",
+       "c": [
+        "Direction Matters: Learning Force Direction Enables Sim-to-Real Contact-Rich Manipulation"
+       ]
+      },
+      " (2026), puts the obstacle in exactly these terms."
+     ]
+    },
+    {
+     "n": 35,
+     "c": [
+      "Dong, Hung, Sadigh, and Finn, ",
+      {
+       "t": "em",
+       "c": [
+        "Reinforcement Learning for Real-Time Vision-Language-Action Policies"
+       ]
+      },
+      " (2026)."
+     ]
+    },
+    {
+     "n": 36,
+     "c": [
+      "On a GB300, a round takes about 1.1 s at low reasoning effort and about 4.3 s at the highest."
+     ]
+    },
+    {
+     "n": 37,
+     "c": [
+      "Chelsea Finn closes her CS224R lecture on ",
+      {
+       "t": "a",
+       "href": "https://cs224r.stanford.edu/slides/17_cs224r_rl_vlas_2026.pdf",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "RL for Robot Foundation Models"
+         ]
+        }
+       ]
+      },
+      " (2026) on exactly this note. Residual and latent-space methods, including her own lab’s EXPO-FT, already push VLAs past 95% success on real robots, but they work around the model rather than improve it, which she calls “unsatisfying compared to directly performing RL on VLA weights.” The open problem, in her view, is an online method that efficiently updates the foundation model itself."
+     ]
+    },
+    {
+     "n": 38,
+     "c": [
+      "Ankile et al., ",
+      {
+       "t": "a",
+       "href": "https://arxiv.org/abs/2509.19301",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Residual Off-Policy RL for Finetuning Behavior Cloning Policies"
+         ]
+        }
+       ]
+      },
+      " (2025), freeze the base policy, treat it as a black box, and learn per-step corrections from a sparse binary reward. Real-Time EXPO-FT differs in two ways. Its edit policy acts on the newest observation, so it also corrects for the base model’s latency. And instead of always applying the correction, a learned critic chooses among the base and edited actions, keeping whichever it expects to do best."
+     ]
+    },
+    {
+     "n": 39,
+     "c": [
+      "I’m personally very inspired by characters like Disney’s ",
+      {
+       "t": "a",
+       "href": "https://www.youtube.com/watch?v=lcYPrMk12zw",
+       "c": [
+        "Baymax"
+       ]
+      },
+      ", for his warmth and his helpfulness, and I love the idea of a robot that feels less like a metallic, foreign tool and more like a gentle presence you’d be glad to have around."
+     ]
+    },
+    {
+     "n": 40,
+     "c": [
+      "Carroll et al., ",
+      {
+       "t": "em",
+       "c": [
+        "On the Utility of Learning about Humans for Human-AI Coordination"
+       ]
+      },
+      " (2019)."
+     ]
+    },
+    {
+     "n": 41,
+     "c": [
+      "Mandi et al., ",
+      {
+       "t": "em",
+       "c": [
+        "RoCo: Dialectic Multi-Robot Collaboration with Large Language Models"
+       ]
+      },
+      " (2023)."
+     ]
+    },
+    {
+     "n": 42,
+     "c": [
+      "CoHuB (2026) reports 70% on CoPouring, 10% on Pouring, and 0% on the other eight tasks."
+     ]
+    },
+    {
+     "n": 43,
+     "c": [
+      "CHORUS (2026) found that this kind of weight sharing gives each copy an implicit model of its teammate, and beat a centralized VLA."
+     ]
+    },
+    {
+     "n": 44,
+     "c": [
+      "Spiced self-play (CoRL 2026) found exactly this with driving policies, whose self-play conventions didn’t hold up with people."
+     ]
+    },
+    {
+     "n": 45,
+     "c": [
+      "APEX-MR (RSS 2025) built custom LEGO designs from commercial bricks with two arms, on designs up to 258 bricks, about 35 times smaller than the Colosseum."
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "id": "tool-use",
+     "label": "IIa. Unexplored end-effectors and dexterous tool use"
+    },
+    {
+     "id": "real-time-rl",
+     "label": "IIb. Real-time reinforcement learning for frontier models"
+    },
+    {
+     "id": "multi-robot-collaboration",
+     "label": "IIc. Multi-robot collaboration with frontier models"
+    }
+   ]
+  },
+  {
+   "slug": "the-operation",
+   "label": "III. The operation",
+   "title": "III. The operation",
+   "blocks": [
+    {
+     "t": "p",
+     "c": [
+      "The Cambrian explosion is within reach, and we’ve shaped this lab around the work of bringing it about. The research done in the next few years will define what robots are and how we interact with them. We imagine them as capable generalists, not like appliances built for a single job but as intelligent collaborators, able to adapt to whatever the moment asks of them. We keep overhead to a minimum, so that as little as possible gets in the way of research. The unit of work we care about is the paper, because a paper is the complete pursuit of an idea, carried from the first experiment to the conclusions it can support. Research timelines vary significantly, but with frontier AI we think an idea can become a paper in a matter of weeks, which lets a small group place many bets in the time it once took to place one."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Because our output is papers, we have no product to sell and no equity to divide, but we don’t think that makes the work any less consequential. Some of the most influential ideas in robot learning, like ALOHA and UMI, began as a paper and a low-cost rig from a small team, and went on to become tools much of the field now builds on. For a moment, picture a world in which these directions work. Imagine a robot that can put on whatever tool a task calls for, keep learning after it’s deployed, or build alongside a partner. This robot would be useful wherever physical work gets done, and we expect what we learn to reach factories, warehouses, hospitals, farms and laboratories through everyone who builds on it."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We plan to keep the group small, and members can join for the atomic project that is a single paper, which lets every member own real work. The structure is flat by design, with me as head and everyone else as a member. I’m a junior at Stanford doing dexterous manipulation research at ILIAD. I previously worked at Mistral and won second place internationally at the World Robot Olympiad, one of the largest robotics competitions in the world, with an autonomous drone delivery service. Today the other members are Felipe Barbosa, a junior who does research at REAL and previously worked at Millennium as a quantitative researcher, and João Barbosa, a freshman who works with Hazy Research and the Scaling Intelligence Lab. Several others, among the most capable builders and researchers we know, have shown serious interest, and we expect around six active researchers by the end of 2026."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "I hold the budget and make the final calls, and each research direction has a single owner who decides how it runs. Anyone can buy what they need for under $100 without asking. That’s our small answer to the approval chains described earlier, and we keep every other kind of admin as close to zero as we can. Once a week the whole lab meets to talk about where the field is heading, the papers that have excited us, and how each direction is progressing and what could speed it up."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Stanford students join through conversations about research. We want to hear where they think the field is going and which bet they’d stake their time on, and we want to see proof of exceptional ability, usually in something they’ve built. If those conversations go well, we run a short MVE together, which is the best way we know for both sides to see what working together is actually like."
+     ]
+    }
+   ],
+   "notes": [],
+   "anchors": []
+  }
+ ]
+}
