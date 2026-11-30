@@ -1,13 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 import { NAV, SITE } from "~/lib/site";
 import { Contours } from "./contours/Contours";
 
 /** A run of periods longer than any gap it fills; the row clips it. */
 const LEADER = ".".repeat(240);
+
+/**
+ * Shrinks each wrapped title in the contents to its widest line. A title that wraps (on phones) is
+ * otherwise as wide as all the room it has, its first line set flush right well short of the
+ * leader, so the periods would stop short of it. One that fits on a line is left as it is.
+ */
+function fitTitles(list: HTMLElement) {
+  const range = document.createRange();
+  for (const label of list.querySelectorAll<HTMLElement>("[data-title]")) {
+    label.style.width = "";
+    range.selectNodeContents(label);
+    // The extent of each line, keyed by where it sits.
+    const lines = new Map<number, [number, number]>();
+    for (const r of range.getClientRects()) {
+      if (!r.width) continue;
+      const key = Math.round(r.top);
+      const line = lines.get(key);
+      lines.set(
+        key,
+        line
+          ? [Math.min(line[0], r.left), Math.max(line[1], r.right)]
+          : [r.left, r.right],
+      );
+    }
+    if (lines.size < 2) continue;
+    const widest = Math.max(...[...lines.values()].map(([l, r]) => r - l));
+    label.style.width = `${Math.ceil(widest) + 1}px`;
+  }
+}
 
 /*
  * The masthead: the title and tagline as situational-awareness.ai sets them, over colored contour
@@ -20,6 +49,31 @@ const LEADER = ".".repeat(240);
  */
 export function Masthead({ current }: { current: string }) {
   const area = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+
+  // Fitted before the first paint, again once the faces are in (before the contour lines measure
+  // the text), and whenever the contents change width.
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const fit = () => fitTitles(el);
+    fit();
+    let stopped = false;
+    void document.fonts.ready.then(() => {
+      if (!stopped) fit();
+    });
+    let width = el.clientWidth;
+    const watch = new ResizeObserver(() => {
+      if (el.clientWidth === width) return;
+      width = el.clientWidth;
+      fit();
+    });
+    watch.observe(el);
+    return () => {
+      stopped = true;
+      watch.disconnect();
+    };
+  }, []);
 
   return (
     <div ref={area} className="relative flow-root">
@@ -46,7 +100,10 @@ export function Masthead({ current }: { current: string }) {
           aria-label="Contents"
           className="mx-auto box-content max-w-[440px] px-[18px] pt-[0.5em] pb-[1.5em] min-[768px]:px-[1.75em]"
         >
-          <ol className="m-0 list-none p-0 text-[16px] leading-[1.15] text-[#0c0707] min-[768px]:text-[18px] min-[768px]:leading-none">
+          <ol
+            ref={list}
+            className="m-0 list-none p-0 text-[16px] leading-[1.15] text-[#0c0707] min-[768px]:text-[18px] min-[768px]:leading-none"
+          >
             {NAV.map((item) => {
               const isCurrent = item.key === current;
               return (
@@ -71,7 +128,9 @@ export function Masthead({ current }: { current: string }) {
                     >
                       {LEADER}
                     </span>
-                    <span className="text-right">{item.label}</span>
+                    <span data-title className="text-right">
+                      {item.label}
+                    </span>
                   </Link>
                 </li>
               );

@@ -18,9 +18,11 @@ const SLACK = 4;
  * The header that stays at the top of the window, after whatisintelligence.antikythera.org's. It
  * appears once the masthead has scrolled away and holds one centered line: the essay's title,
  * until a heading has been passed, then the part of the page being read, the chapter or the section
- * within it, without its label (I., IIa.). It is white
+ * within it, centered and wrapping onto a second line, evenly, when it is too long for one. It is white
  * and drawn in the "difference" blend, so wherever it crosses the page it inverts what is beneath:
- * black over white paper, white over black text. Headings mark themselves for it with
+ * black over white paper, white over black text. On phones it is solid instead, black on white, so
+ * the page it covers (the end of the contents, when a link lands on a chapter) doesn't show through.
+ * Headings mark themselves for it with
  * data-section (see ChapterView and Blocks).
  */
 export function ScrollHeader() {
@@ -69,7 +71,7 @@ export function ScrollHeader() {
     <div
       ref={bar}
       aria-hidden={!shown}
-      className={`pointer-events-none fixed inset-x-0 top-0 z-40 px-(--pad-body) py-[calc(var(--base)*1.4)] text-white mix-blend-difference transition-opacity duration-200 ${
+      className={`pointer-events-none fixed inset-x-0 top-0 z-40 px-(--pad-body) py-[calc(var(--base)*1.4)] text-white mix-blend-difference transition-opacity duration-200 max-[640px]:bg-white max-[640px]:text-black max-[640px]:mix-blend-normal ${
         shown ? "opacity-100" : "opacity-0"
       }`}
     >
@@ -78,7 +80,7 @@ export function ScrollHeader() {
           <a
             href={`#${section.id}`}
             tabIndex={shown ? undefined : -1}
-            className={`min-w-0 truncate text-inherit no-underline ${shown ? "pointer-events-auto" : ""}`}
+            className={`min-w-0 text-balance text-inherit no-underline ${shown ? "pointer-events-auto" : ""}`}
           >
             {section.text}
           </a>
@@ -86,7 +88,7 @@ export function ScrollHeader() {
           <Link
             href="/"
             tabIndex={shown ? undefined : -1}
-            className={`min-w-0 truncate text-inherit no-underline ${shown ? "pointer-events-auto" : ""}`}
+            className={`min-w-0 text-balance text-inherit no-underline ${shown ? "pointer-events-auto" : ""}`}
           >
             {SITE.metaTitle}
           </Link>
