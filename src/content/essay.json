@@ -158,13 +158,7 @@
           "t": "note",
           "n": 6,
           "c": [
-           "Now that software is free, the nature of building robotics has changed. Measuring the steering wheel’s true angle meant designing and mounting an involved hall-effect sensor to read it. Instead, I spent one long night recording how far the wheel strayed from its target, and Codex trained a small MLP to predict it. It worked perfectly. ",
-           {
-            "t": "em",
-            "c": [
-             "Comparatively simple hardware is now all you need."
-            ]
-           }
+           "The hardware fix would have been to measure the steering wheel’s true angle directly, with a hall-effect sensor. That meant buying the sensor and magnet, designing and printing a mount for the steering column, wiring it into the controller, and calibrating it, with every revision waiting on parts to arrive or a print to finish. Instead, I spent one long night recording how far the wheel strayed from its target, and Codex trained a small MLP to predict it, with no new parts at all. It worked perfectly."
           ]
          },
          " For comparison, Google’s first self-driving prototype, which would become Waymo, took a team of DARPA veterans about eleven months and millions of dollars.",
@@ -191,7 +185,13 @@
            "]."
           ]
          },
-         " Ours was simpler, but it drove itself within six weeks, on $10,000."
+         " Ours was simpler, but it drove itself within six weeks, on $10,000. Now that software is free, the nature of building robotics has changed. ",
+         {
+          "t": "em",
+          "c": [
+           "Comparatively simple hardware is now all you need."
+          ]
+         }
         ]
        }
       ],
@@ -599,13 +599,7 @@
     {
      "n": 6,
      "c": [
-      "Now that software is free, the nature of building robotics has changed. Measuring the steering wheel’s true angle meant designing and mounting an involved hall-effect sensor to read it. Instead, I spent one long night recording how far the wheel strayed from its target, and Codex trained a small MLP to predict it. It worked perfectly. ",
-      {
-       "t": "em",
-       "c": [
-        "Comparatively simple hardware is now all you need."
-       ]
-      }
+      "The hardware fix would have been to measure the steering wheel’s true angle directly, with a hall-effect sensor. That meant buying the sensor and magnet, designing and printing a mount for the steering column, wiring it into the controller, and calibrating it, with every revision waiting on parts to arrive or a print to finish. Instead, I spent one long night recording how far the wheel strayed from its target, and Codex trained a small MLP to predict it, with no new parts at all. It worked perfectly."
      ]
     },
     {
