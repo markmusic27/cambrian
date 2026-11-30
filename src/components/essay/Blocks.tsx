@@ -21,7 +21,7 @@ function BlockNode({ block }: { block: Block }) {
         <h2
           id={block.id}
           data-section={plainText(block.c)}
-          className="pdf-bold-title text-heading mt-[0.7em] mb-[0.35em] pt-[0.4em] text-[2em] leading-[1.2] text-balance"
+          className="pdf-bold-title text-heading mt-[0.7em] mb-[0.35em] pt-[0.4em] text-[1.5em] leading-[1.2] text-balance italic"
         >
           <Inlines nodes={block.c} />
         </h2>

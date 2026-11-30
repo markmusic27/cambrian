@@ -8,9 +8,9 @@ import { SITE, unlabeled } from "~/lib/site";
 type Section = { id: string; text: string };
 
 /**
- * A section heading counts as passed once its top is under the header's lower edge. Links land a
- * heading exactly there (scroll-padding-top in globals.css is the header's height), and this slack
- * absorbs rounding.
+ * A section heading counts as passed once its top is within its scroll margin of the header's lower
+ * edge. Links land a heading exactly there (scroll-padding-top in globals.css is the header's
+ * height, and headings add a scroll margin), and this slack absorbs rounding.
  */
 const SLACK = 4;
 
@@ -42,8 +42,11 @@ export function ScrollHeader() {
       )) {
         // The chapter's title counts once it has gone wholly under the header, so the header never
         // repeats a title still in view; a section counts as soon as it reaches the header.
+        // Links land a heading its scroll margin below the header, so that much still counts.
         const box = el.getBoundingClientRect();
-        if ((el.tagName === "H1" ? box.bottom : box.top) > top + SLACK) break;
+        const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        if ((el.tagName === "H1" ? box.bottom : box.top) > top + margin + SLACK)
+          break;
         current = { id: el.id, text: unlabeled(el.dataset.section ?? "") };
       }
       setSection((prev) =>
@@ -70,7 +73,7 @@ export function ScrollHeader() {
         shown ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="pdf-bold mx-auto flex max-w-(--width-text) justify-center text-center text-(length:--base) leading-[1.2]">
+      <div className="mx-auto flex max-w-(--width-text) justify-center text-center text-(length:--base) leading-[1.2] font-black">
         {section ? (
           <a
             href={`#${section.id}`}

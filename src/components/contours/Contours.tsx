@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { CONTOURS } from "./config";
-import { type ContourField, runContours } from "./draw";
+import { type ContourField, font, runContours } from "./draw";
 
 /**
  * A box around each line of text in `roots` that starts above `below` (CSS px down the canvas),
@@ -99,11 +99,11 @@ export function Contours({
       const roots = main ? [mast, main] : [mast];
       field = runContours(el, mast.offsetHeight, measureText(roots, el, reach));
     };
-    // Drawn at once, and again when the faces are in (the typewriter face for the characters, and
-    // every face for where the text sits).
+    // Drawn at once, and again when the faces are in (Exposure for the characters, and every
+    // face for where the text sits).
     let stopped = false;
     void Promise.all([
-      document.fonts.load('12px "CMU Typewriter"').catch(() => undefined),
+      document.fonts.load(font(12)).catch(() => undefined),
       document.fonts.ready,
     ]).then(() => {
       if (stopped) return;

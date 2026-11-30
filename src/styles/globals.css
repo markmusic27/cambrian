@@ -2,30 +2,18 @@
 /* The previous site, kept in old-website/, is not part of this one. */
 @source not "../../old-website";
 
-/* Computer Modern's typewriter face (CMU Typewriter), as on the Cambrian website, served from the
-   computer-modern package. */
-@font-face {
-  font-family: "CMU Typewriter";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/fonts/cmu-typewriter-text-500-roman.woff2")
-    format("woff2");
-}
-
 /*
  * Laid out after situational-awareness.ai, with its masthead, spacing and colors, and the text's
- * size and width after whatisintelligence.antikythera.org. Everything is set in
- * Benne, the face of both that site and the PDF. Bold text and titles in the essay are drawn the
- * way the PDF draws bold; the masthead uses the browser's bold, as situational-awareness.ai does.
+ * size and width after whatisintelligence.antikythera.org. Everything is set in Exposure, in its
+ * own regular, italic, bold and bold italic, apart from the math, which keeps KaTeX's faces.
  * Light mode only.
  */
 
-/* --font-benne comes from next/font in src/app/layout.tsx. */
+/* --font-exposure comes from next/font in src/app/layout.tsx. */
 @theme inline {
-  --font-text: var(--font-benne), Georgia, serif;
-  /* The typewriter face of the masthead's contour lines and its contents' numbers. */
-  --font-mono: "CMU Typewriter", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-text: var(--font-exposure), Georgia, serif;
+  /* The masthead contents' numbers (and the contour lines' characters, drawn in draw.ts). */
+  --font-mono: var(--font-exposure), Georgia, serif;
 }
 
 @theme {
@@ -85,6 +73,12 @@ html {
   scroll-padding-top: calc(var(--base) * 4);
 }
 
+/* Chapter titles and section headings land a line and a half below that header, not right
+   against it (ScrollHeader allows for this when it works out which section is being read). */
+main :is(h1, h2)[id] {
+  scroll-margin-top: calc(var(--base) * 1.5);
+}
+
 body {
   /* No background of its own: the page's white is html's, so the masthead's contour lines
      (src/components/contours/), drawn beneath everything, show through. */
@@ -100,18 +94,20 @@ body {
 }
 
 /*
- * Bold drawn the way the PDF draws it. Benne has no bold, so the PDF fakes one by
- * stroking each letter's outline: 3.5% of the type size for bold text (fontspec's FakeBold=3.5),
- * and 1.6% for the title (FakeBold=1.6). The site uses the title's 1.6% as is, and a lighter 2.5%
- * for bold text. Both replace the browser's own synthetic bold.
+ * Bold text and titles, in Exposure's own bold. (Named for the stroked bold the PDF fakes in
+ * Benne.) The header at the top of the window is in Exposure's heavy instead (font-black, weight
+ * 900; see src/app/layout.tsx).
  */
 @utility pdf-bold {
-  font-weight: 400;
-  -webkit-text-stroke: 0.025em currentColor;
+  font-weight: 700;
 }
 @utility pdf-bold-title {
-  font-weight: 400;
-  -webkit-text-stroke: 0.016em currentColor;
+  font-weight: 700;
+}
+/* Bold run-ins in the text (the trends' opening sentences), a hair heavier than Exposure Bold. */
+@utility bold-run {
+  font-weight: 700;
+  -webkit-text-stroke: 0.012em currentColor;
 }
 
 /* Links are underlined in the text's color, and turn blue on hover. */
@@ -127,12 +123,12 @@ body {
 }
 
 /*
- * KaTeX sets math at 1.21em by default, sized for fonts with a large x-height. Benne's lowercase
- * stands about 0.95 as tall as KaTeX's at the same size, so this sets the math at 0.95em, letter
- * heights matched to the text around it. (Unlayered and after katex.min.css, so it wins.)
+ * KaTeX sets math at 1.21em by default. Exposure's lowercase stands 0.504em tall and KaTeX's
+ * 0.431em, so this sets the math at 1.17em, letter heights matched to the text around it.
+ * (Unlayered and after katex.min.css, so it wins.)
  */
 .katex {
-  font-size: 0.95em;
+  font-size: 1.17em;
 }
 
 @layer components {

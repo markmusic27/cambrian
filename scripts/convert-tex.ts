@@ -425,12 +425,14 @@ function convert(tex: string): Essay {
     const anchors: Anchor[] = [];
     subs.forEach(([sub, text], j) => {
       const id = slug(sub);
-      // The research directions are labelled IIa to IIc, as Situational Awareness labels its parts
-      // IIIa to IIId, and the navigation links straight to each.
-      const heading = lettered
-        ? `${label.split(".")[0]}${"abcdefgh"[j]}. ${sub}`
-        : sub;
-      if (lettered) anchors.push({ id, label: heading });
+      // Headings go without numbers. The research directions are still listed as anchors (IIa to
+      // IIc, as Situational Awareness labels its parts IIIa to IIId) for the build's summary.
+      const heading = sub;
+      if (lettered)
+        anchors.push({
+          id,
+          label: `${label.split(".")[0]}${"abcdefgh"[j]}. ${sub}`,
+        });
       out.push(
         { t: "h2", id, c: trim(inline(heading, ctx)) },
         ...blocks(text, ctx),
@@ -448,7 +450,8 @@ function convert(tex: string): Essay {
       chapter(
         slug(title),
         label,
-        label,
+        // The chapter's title goes without its numeral (I., II.); the label keeps it.
+        title,
         text,
         title.startsWith("Early directions"),
       ),
@@ -487,11 +490,7 @@ function main() {
   }
   // public/Cambrian.pdf is not copied from the paper: the site's PDF is a version without the lab's
   // finances, put there by hand.
-  mkdirSync(path.join(ROOT, "src/fonts"), { recursive: true });
-  copyFileSync(
-    path.join(PAPER, "fonts/Benne-Regular.ttf"),
-    path.join(ROOT, "src/fonts/Benne-Regular.ttf"),
-  );
+  // The site's face, Exposure, lives in src/fonts on its own; the paper's Benne is not copied.
 
   const notes = essay.chapters.reduce((sum, ch) => sum + ch.notes.length, 0);
   console.log(

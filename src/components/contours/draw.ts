@@ -36,24 +36,49 @@ function hash(n: number) {
   return x - Math.floor(x);
 }
 
-const font = (px: number) =>
-  `${px}px "CMU Typewriter", ui-monospace, "SF Mono", Menlo, monospace`;
+/** The characters' face at `px` px: the site's Exposure, by the name next/font gave it. */
+export const font = (px: number) =>
+  `${px}px ${
+    getComputedStyle(document.documentElement)
+      .getPropertyValue("--font-exposure")
+      .trim() || "Georgia, serif"
+  }`;
+
+/** Distance in CSS px between the points each line is sampled at, for placing its characters. */
+const SAMPLE = 2;
+/** How many samples either side each sample is averaged over, smoothing the traced line's kinks. */
+const SMOOTH = 4;
 
 type Glyphs = {
   count: number;
-  /** Each character's corner in device px, its sprite, its line, and how far along it. */
-  dx: Int32Array;
-  dy: Int32Array;
-  kind: Uint8Array;
+  /** Each character's line, where along it it starts, and whether it is a dash (else a period). */
   line: Uint16Array;
+  s0: Float32Array;
+  dash: Uint8Array;
+  /**
+   * Where each character is now (place() moves them): its corner in device px, its sprite, how far
+   * along its line, and its strength after the fade into the page and the clear space.
+   */
+  dx: Float32Array;
+  dy: Float32Array;
+  kind: Uint8Array;
   along: Float32Array;
-  /** Its strength after the fade into the page. */
   keep: Float32Array;
-  /** Per line: its color, and its waves' wavenumber, phase and tempo. */
+  /** Per line: its color, its waves' wavenumber, phase and tempo, and its drift in px/s. */
   color: Uint8Array;
   k: Float32Array;
   phase: Float32Array;
   rate: Float32Array;
+  speed: Float32Array;
+  /** Per line: its length, whether it closes on itself, and its samples' first index and count. */
+  len: Float32Array;
+  closed: Uint8Array;
+  first: Int32Array;
+  samples: Int32Array;
+  /** The samples, SAMPLE px apart: position, and the dash's sprite there. */
+  sx: Float32Array;
+  sy: Float32Array;
+  sk: Uint8Array;
 };
 
 /** A running field of lines: `burst` sets off a burst in a color, `stop` stops it all. */
@@ -202,6 +227,34 @@ export function runContours(
     );
   }
 
+  // How strongly a character shows at each point, after the fade into the page and the clear
+  // space around the text: worked out once on a FIELD px grid and read between its points, since
+  // the characters drift and look it up every frame.
+  const FIELD = 3;
+  const pad = G.size;
+  const fw = Math.ceil((W + 2 * pad) / FIELD) + 2;
+  const fh = Math.ceil((H + 2 * pad) / FIELD) + 2;
+  const field = new Float32Array(fw * fh);
+  for (let j = 0; j < fh; j++)
+    for (let i = 0; i < fw; i++) {
+      const x = i * FIELD - pad;
+      const y = j * FIELD - pad;
+      field[j * fw + i] = Math.min(1, keepAt(x, y) * clearance(x, y));
+    }
+  function strength(x: number, y: number) {
+    const fx = (x + pad) / FIELD;
+    const fy = (y + pad) / FIELD;
+    if (fx < 0 || fy < 0 || fx >= fw - 1 || fy >= fh - 1) return 0;
+    const i = fx | 0;
+    const j = fy | 0;
+    const tx = fx - i;
+    const ty = fy - j;
+    const p = j * fw + i;
+    const top = field[p]! + (field[p + 1]! - field[p]!) * tx;
+    const bot = field[p + fw]! + (field[p + fw + 1]! - field[p + fw]!) * tx;
+    return top + (bot - top) * ty;
+  }
+
   const glyphs = trace(W, H);
 
   // CONTOURS.showClearing: the clear space as a red wash, worked out once on a coarse grid.
@@ -260,6 +313,7 @@ export function runContours(
     const PY: number[] = [];
     const N1: number[] = [];
     const N2: number[] = [];
+    const LV: number[] = []; // each crossing's level
     const cross = (
       key: number,
       ax: number,
@@ -278,6 +332,7 @@ export function runContours(
       PY.push(ay + (by - ay) * t);
       N1.push(-1);
       N2.push(-1);
+      LV.push(Math.round(L / levelStep - 0.5) - k0);
       ids.set(key, p);
       return p;
     };
@@ -398,15 +453,128 @@ export function runContours(
     for (let p = 0; p < PX.length; p++) if (!seen[p] && N2[p]! < 0) follow(p);
     for (let p = 0; p < PX.length; p++) if (!seen[p]) follow(p);
 
-    // Lay characters along each line, a step apart, from a random start.
-    const xs: number[] = [];
-    const ys: number[] = [];
-    const kinds: number[] = [];
-    const ls: number[] = [];
-    const along: number[] = [];
-    const keep: number[] = [];
-    const pad = G.size;
+    // Sample each line every SAMPLE px: where it is, which way a dash there points, and how
+    // strongly it shows there. The characters slide along these samples.
+    const sx: number[] = [];
+    const sy: number[] = [];
+    const sk: number[] = [];
+    const nLines = lines.length;
+    const hAt = (x: number, y: number) =>
+      height(C.terrain.mirror ? W - x : x, y);
+    const len = new Float32Array(nLines);
+    const closed = new Uint8Array(nLines);
+    const first = new Int32Array(nLines);
+    const samples = new Int32Array(nLines);
+    const seen2 = new Uint8Array(nLines); // lines that show anywhere
+    const angleKind = (dx: number, dy: number) =>
+      Math.round(
+        ((((Math.atan2(dy, dx) % Math.PI) + Math.PI) % Math.PI) / Math.PI) *
+          ANGLES,
+      ) % ANGLES;
     lines.forEach((line, li) => {
+      const loop = line.length > 2 && line[0] === line[line.length - 1];
+      closed[li] = loop ? 1 : 0;
+      first[li] = sx.length;
+      // The traced line kinks a little at every grid cell, which would make the characters wobble
+      // and the dashes flick between angles as they slide past. So it is sampled evenly, then
+      // smoothed over SMOOTH samples either side, and each dash takes the smoothed line's heading.
+      const rx: number[] = [];
+      const ry: number[] = [];
+      let s = 0;
+      let total = 0;
+      for (let n = 0; n + 1 < line.length; n++) {
+        const ax = PX[line[n]!]!;
+        const ay = PY[line[n]!]!;
+        const bx = PX[line[n + 1]!]!;
+        const by = PY[line[n + 1]!]!;
+        const l = Math.hypot(bx - ax, by - ay);
+        while (s <= l) {
+          const t = l > 0 ? s / l : 0;
+          rx.push(ax + (bx - ax) * t);
+          ry.push(ay + (by - ay) * t);
+          s += SAMPLE;
+        }
+        s -= l;
+        total += l;
+      }
+      const m = rx.length;
+      const at = (j: number) =>
+        loop ? ((j % m) + m) % m : Math.max(0, Math.min(m - 1, j));
+      const qx = new Float64Array(m);
+      const qy = new Float64Array(m);
+      for (let j = 0; j < m; j++) {
+        let x = 0;
+        let y = 0;
+        for (let d = -SMOOTH; d <= SMOOTH; d++) {
+          x += rx[at(j + d)]!;
+          y += ry[at(j + d)]!;
+        }
+        qx[j] = x / (2 * SMOOTH + 1);
+        qy[j] = y / (2 * SMOOTH + 1);
+      }
+      for (let j = 0; j < m; j++) {
+        const x = qx[j]!;
+        const y = qy[j]!;
+        if (!seen2[li] && strength(x, y) > 0.01) seen2[li] = 1;
+        const a = at(j - 2);
+        const b = at(j + 2);
+        sx.push(x);
+        sy.push(y);
+        sk.push(angleKind(qx[b]! - qx[a]!, qy[b]! - qy[a]!));
+      }
+      len[li] = total;
+      samples[li] = sx.length - first[li];
+    });
+
+    // Each line's color, picked in proportion to the weights, its waves, and its drift: every line
+    // of a level moves at that level's speed, neighboring levels in opposite directions around
+    // the hills (CONTOURS.drift).
+    const weights = C.colors.map((c) => c.weight);
+    const sum = weights.reduce((a, b) => a + b, 0);
+    const color = new Uint8Array(nLines);
+    const k = new Float32Array(nLines);
+    const phase = new Float32Array(nLines);
+    const rate = new Float32Array(nLines);
+    const speed = new Float32Array(nLines);
+    for (let l = 0; l < nLines; l++) {
+      let r = hash(l + 53) * sum;
+      let c = 0;
+      while (c < weights.length - 1 && (r -= weights[c]!) > 0) c++;
+      color[l] = c;
+      const way = hash(l + 307) < 0.5 ? -1 : 1;
+      k[l] = (way * TAU) / (C.wave.length * (0.75 + 0.5 * hash(l + 101)));
+      phase[l] = hash(l + 211) * TAU;
+      rate[l] = 1 + C.wave.vary * (2 * hash(l + 401) - 1);
+
+      const line = lines[l]!;
+      const level = LV[line[0]!]!;
+      // Which way is uphill of the line where it starts, so "forward" means the same thing on
+      // every line: with the higher ground on the left.
+      const p = line[0]!;
+      const q = line[1] ?? p;
+      const ex = PX[q]! - PX[p]!;
+      const ey = PY[q]! - PY[p]!;
+      const el = Math.hypot(ex, ey) || 1;
+      const mx = (PX[p]! + PX[q]!) / 2;
+      const my = (PY[p]! + PY[q]!) / 2;
+      const nx2 = (-ey / el) * 3;
+      const ny2 = (ex / el) * 3;
+      const orient = hAt(mx + nx2, my + ny2) > hAt(mx - nx2, my - ny2) ? 1 : -1;
+      const D = C.drift;
+      speed[l] =
+        orient *
+        (level % 2 ? 1 : -1) *
+        (D.min + (D.max - D.min) * hash(level + 613));
+    }
+
+    // Lay characters along each line that shows, a step apart from a random start. A closed line
+    // gets a step that divides it evenly, so its characters stay evenly spaced all the way round.
+    const ls: number[] = [];
+    const s0: number[] = [];
+    const dash: number[] = [];
+    for (let li = 0; li < nLines; li++) {
+      if (!seen2[li]) continue;
+      const line = lines[li]!;
       const rnd = random(
         C.terrain.seed * 7919 +
           li * 104729 +
@@ -416,84 +584,77 @@ export function runContours(
         0.95,
         Math.max(0.2, G.dash + (rnd() - 0.5) * 0.4),
       );
-      let s = rnd() * G.step;
+      const L = len[li]!;
+      const step = closed[li]
+        ? L / Math.max(1, Math.round(L / G.step))
+        : G.step;
       let skipped = false;
-      let total = 0;
-      for (let n = 0; n + 1 < line.length; n++) {
-        const ax = PX[line[n]!]!;
-        const ay = PY[line[n]!]!;
-        const bx = PX[line[n + 1]!]!;
-        const by = PY[line[n + 1]!]!;
-        const len = Math.hypot(bx - ax, by - ay);
-        while (s <= len) {
-          const t = len > 0 ? s / len : 0;
-          const x = ax + (bx - ax) * t;
-          const y = ay + (by - ay) * t;
-          const kind: number =
-            !skipped && rnd() < G.gap
-              ? -1
-              : rnd() < dashes
-                ? Math.round(
-                    ((((Math.atan2(by - ay, bx - ax) % Math.PI) + Math.PI) %
-                      Math.PI) /
-                      Math.PI) *
-                      ANGLES,
-                  ) % ANGLES
-                : DOT;
-          skipped = kind < 0;
-          const strength =
-            kind >= 0 && x > -pad && x < W + pad && y > -pad && y < H + pad
-              ? keepAt(x, y) * clearance(x, y)
-              : 0;
-          if (strength > 0.01) {
-            xs.push(x);
-            ys.push(y);
-            kinds.push(kind);
-            ls.push(li);
-            along.push(total + s);
-            keep.push(Math.min(1, strength));
-          }
-          s += G.step;
+      for (let s = rnd() * step; s < L - 1e-3; s += step) {
+        if (!skipped && rnd() < G.gap) {
+          skipped = true;
+          continue;
         }
-        s -= len;
-        total += len;
+        skipped = false;
+        ls.push(li);
+        s0.push(s);
+        dash.push(rnd() < dashes ? 1 : 0);
       }
-    });
-
-    // Each line's color, picked in proportion to the weights, and its waves.
-    const n = lines.length;
-    const weights = C.colors.map((c) => c.weight);
-    const sum = weights.reduce((a, b) => a + b, 0);
-    const color = new Uint8Array(n);
-    const k = new Float32Array(n);
-    const phase = new Float32Array(n);
-    const rate = new Float32Array(n);
-    for (let l = 0; l < n; l++) {
-      let r = hash(l + 53) * sum;
-      let c = 0;
-      while (c < weights.length - 1 && (r -= weights[c]!) > 0) c++;
-      color[l] = c;
-      const way = hash(l + 307) < 0.5 ? -1 : 1;
-      k[l] = (way * TAU) / (C.wave.length * (0.75 + 0.5 * hash(l + 101)));
-      phase[l] = hash(l + 211) * TAU;
-      rate[l] = 1 + C.wave.vary * (2 * hash(l + 401) - 1);
     }
 
-    const count = xs.length;
-    const half = cell / 2;
+    const count = ls.length;
     return {
       count,
-      dx: Int32Array.from(xs, (x) => Math.round(x * dpr) - half),
-      dy: Int32Array.from(ys, (y) => Math.round(y * dpr) - half),
-      kind: Uint8Array.from(kinds),
       line: Uint16Array.from(ls),
-      along: Float32Array.from(along),
-      keep: Float32Array.from(keep),
+      s0: Float32Array.from(s0),
+      dash: Uint8Array.from(dash),
+      dx: new Float32Array(count),
+      dy: new Float32Array(count),
+      kind: new Uint8Array(count),
+      along: new Float32Array(count),
+      keep: new Float32Array(count),
       color,
       k,
       phase,
       rate,
+      speed,
+      len,
+      closed,
+      first,
+      samples,
+      sx: Float32Array.from(sx),
+      sy: Float32Array.from(sy),
+      sk: Uint8Array.from(sk),
     };
+  }
+
+  /**
+   * Moves every character to where its line's drift has carried it by `time` s, and looks up how
+   * strongly it shows there.
+   */
+  function place(time: number) {
+    const g = glyphs;
+    const half = cell / 2;
+    for (let i = 0; i < g.count; i++) {
+      const l = g.line[i]!;
+      const L = g.len[l]!;
+      let s = (g.s0[i]! + g.speed[l]! * time) % L;
+      if (s < 0) s += L;
+      const n = g.samples[l]!;
+      const f = s / SAMPLE;
+      let j = Math.floor(f);
+      if (j >= n) j = n - 1;
+      const t = f - j;
+      const a = g.first[l]! + j;
+      const b = j + 1 < n ? a + 1 : g.closed[l] ? g.first[l]! : a;
+      const x = g.sx[a]! + (g.sx[b]! - g.sx[a]!) * t;
+      const y = g.sy[a]! + (g.sy[b]! - g.sy[a]!) * t;
+      const near = t < 0.5 ? a : b;
+      g.dx[i] = x * dpr - half; // not rounded: whole pixels would make slow characters tick
+      g.dy[i] = y * dpr - half;
+      g.kind[i] = g.dash[i] ? g.sk[near]! : DOT;
+      g.along[i] = s;
+      g.keep[i] = strength(x, y);
+    }
   }
 
   /*
@@ -509,32 +670,45 @@ export function runContours(
   const lineFlash = new Float32Array(glyphs.color.length);
   const lineSheet: (HTMLCanvasElement | undefined)[] = [];
 
-  function burst(hex: string) {
-    if (reduce || !glyphs.count || clock - lastBurst < B.cooldown) return;
-    lastBurst = clock;
-    const s = burstSheet(hex);
+  /** Flashes up to `count` showing lines not already flashing, in sheet `s`, over `spread` s. */
+  function flash(count: number, s: HTMLCanvasElement, spread: number) {
     const taken = new Set(flashes.map((f) => f.line));
-    for (
-      let tries = 0, made = 0;
-      made < B.count && tries < B.count * 40;
-      tries++
-    ) {
+    const made: typeof flashes = [];
+    for (let tries = 0; made.length < count && tries < count * 40; tries++) {
       const i = (Math.random() * glyphs.count) | 0;
       const l = glyphs.line[i]!;
       if (glyphs.keep[i]! < 0.5 || taken.has(l)) continue;
       taken.add(l);
-      made++;
-      flashes.push({
-        line: l,
-        start: clock + Math.random() * B.spread,
-        sheet: s,
-      });
+      made.push({ line: l, start: clock + Math.random() * spread, sheet: s });
+    }
+    flashes.push(...made);
+    return made;
+  }
+
+  function burst(hex: string) {
+    if (reduce || !glyphs.count || clock - lastBurst < B.cooldown) return;
+    lastBurst = clock;
+    const made = flash(B.count, burstSheet(hex), B.spread);
+    // Now and then one or two of the burst's lines flash blue instead.
+    if (Math.random() < B.accent.chance) {
+      const n = 1 + ((Math.random() * B.accent.most) | 0);
+      for (const f of made.slice(0, n)) f.sheet = burstSheet(B.accent.hex);
     }
   }
+
+  // Lone blue flashes, as a Poisson process: exponential gaps averaging accent.every s.
+  const gap = () => -Math.log(1 - Math.random()) * B.accent.every;
+  let nextLone = gap();
 
   function draw(time: number) {
     clock = time;
     const g = glyphs;
+    place(reduce ? 0 : time);
+
+    if (!reduce && g.count && clock >= nextLone) {
+      flash(1, burstSheet(B.accent.hex), 0);
+      nextLone = clock + gap();
+    }
 
     // Each flash rises and falls smoothly over its duration.
     for (const f of flashes) lineFlash[f.line] = 0;

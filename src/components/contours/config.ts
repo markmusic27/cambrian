@@ -46,6 +46,12 @@ export const CONTOURS = {
    * them all the way out, as on the Cambrian website).
    */
   wave: { depth: 0.75, length: 700, period: 3, vary: 0.35 },
+  /**
+   * The drift: the dashes and periods creep along their lines, every line of a contour level at
+   * that level's speed, between `min` and `max` px/s, neighboring levels in opposite directions
+   * around the hills. Held still with reduced motion.
+   */
+  drift: { min: 2, max: 9 },
   /** Redraws per second while the waves run. */
   fps: 30,
 
@@ -78,8 +84,11 @@ export const CONTOURS = {
    * Bursts: pointing at an entry in the contents (anything marked data-burst, whose value is the
    * color) flashes `count` lines at once in that color, rising to opacity `alpha` and falling away
    * over `duration` s, their starts scattered over `spread` s, each with a halo of the color at
-   * `glow` of its opacity. Another can't start until `cooldown` s after the last. Held still with
-   * reduced motion.
+   * `glow` of its opacity. Another can't start until `cooldown` s after the last. With chance
+   * `accent.chance` a burst turns one or two of its lines (`accent.most` at most) the `accent.hex`
+   * blue of the links on hover instead. Apart from bursts, a single line flashes in that blue at
+   * random, as a Poisson process averaging one every `accent.every` s. Held still with reduced
+   * motion.
    */
   burst: {
     count: 14,
@@ -88,6 +97,7 @@ export const CONTOURS = {
     spread: 0.6,
     cooldown: 0.35,
     glow: 0.08,
+    accent: { hex: "#0000ff", chance: 0.2, most: 2, every: 5 },
   },
 
   /**

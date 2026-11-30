@@ -145,7 +145,7 @@
            "The cart was built by Felipe Barbosa, Alex Kim, Georg von Manstein, Ethan Goodhart, and me, and it is open-sourced at ",
            {
             "t": "a",
-            "href": "https://github.com/autonomous-golf-cart/autonomousn-golf-cart",
+            "href": "https://github.com/autonomous-golf-cart/autonomous-golf-cart",
             "c": [
              "github.com/autonomous-golf-cart"
             ]
@@ -588,7 +588,7 @@
       "The cart was built by Felipe Barbosa, Alex Kim, Georg von Manstein, Ethan Goodhart, and me, and it is open-sourced at ",
       {
        "t": "a",
-       "href": "https://github.com/autonomous-golf-cart/autonomousn-golf-cart",
+       "href": "https://github.com/autonomous-golf-cart/autonomous-golf-cart",
        "c": [
         "github.com/autonomous-golf-cart"
        ]
@@ -809,7 +809,7 @@
   {
    "slug": "bureaucracy",
    "label": "I. Bureaucracy, resources, and the bottom line",
-   "title": "I. Bureaucracy, resources, and the bottom line",
+   "title": "Bureaucracy, resources, and the bottom line",
    "blocks": [
     {
      "t": "p",
@@ -923,7 +923,7 @@
     {
      "t": "p",
      "c": [
-      "Cambrian is meant to complement this system. Our members keep their places in their labs and bring what they learn at Cambrian back to them."
+      "Cambrian is meant to complement this system: we insist our members keep their places in their labs. In fact, we’re glad to share resources whenever a lab project hits a bottleneck, whether by providing compute and tokens, lending an arm or an edge GPU, or buying an inexpensive part that would otherwise wait weeks for approval. An ideal world would be one where our members can both develop their personal directions and accelerate their lab’s work. We also believe it is immensely instructive to receive mentorship from the right PhD students and faculty, which is why we view our connection to Stanford with such fondness."
      ]
     },
     {
@@ -1014,7 +1014,7 @@
     {
      "t": "p",
      "c": [
-      "This is not to say these companies aren’t phenomenal research factories. They are, and I profoundly admire them. Nor does Cambrian exist as a replacement for them, as if researchers had to choose one or the other. Quite the contrary: their strengths are part of why we believe a space like Cambrian would be so valuable. We hope to work with industry to take what works at Cambrian to the next level of scale. We also hope our members go on to play key roles in industry, whether after they graduate or through internships along the way."
+      "This is not to say these companies aren’t phenomenal research factories. They are, and I profoundly admire them. Their scale is exactly what an idea needs once it has shown signs of life, and Cambrian is built for the stage before that, when an idea is still an early bet. We hope to work with industry to take what works at Cambrian to the next level of scale. We also hope our members go on to play key roles in industry, whether after they graduate or through internships along the way."
      ]
     }
    ],
@@ -1148,7 +1148,7 @@
   {
    "slug": "early-directions",
    "label": "II. Early directions and our research philosophy",
-   "title": "II. Early directions and our research philosophy",
+   "title": "Early directions and our research philosophy",
    "blocks": [
     {
      "t": "p",
@@ -1289,7 +1289,7 @@
      "t": "h2",
      "id": "tool-use",
      "c": [
-      "IIa. Unexplored end-effectors and dexterous tool use"
+      "Unexplored end-effectors and dexterous tool use"
      ]
     },
     {
@@ -1532,7 +1532,7 @@
      "t": "h2",
      "id": "real-time-rl",
      "c": [
-      "IIb. Real-time reinforcement learning for frontier models"
+      "Real-time reinforcement learning for frontier models"
      ]
     },
     {
@@ -1721,7 +1721,7 @@
      "t": "h2",
      "id": "multi-robot-collaboration",
      "c": [
-      "IIc. Multi-robot collaboration with frontier models"
+      "Multi-robot collaboration with frontier models"
      ]
     },
     {
@@ -2208,7 +2208,7 @@
   {
    "slug": "the-operation",
    "label": "III. The operation",
-   "title": "III. The operation",
+   "title": "The operation",
    "blocks": [
     {
      "t": "p",
@@ -2225,7 +2225,31 @@
     {
      "t": "p",
      "c": [
-      "We plan to keep the group small, and members can join for the atomic project that is a single paper, which lets every member own real work. The structure is flat by design, with me as head and everyone else as a member. I’m a junior at Stanford doing dexterous manipulation research at ILIAD. I previously worked at Mistral and won second place internationally at the World Robot Olympiad, one of the largest robotics competitions in the world, with an autonomous drone delivery service. Today the other members are Felipe Barbosa, a junior who does research at REAL and previously worked at Millennium as a quantitative researcher, and João Barbosa, a freshman who works with Hazy Research and the Scaling Intelligence Lab. Several others, among the most capable builders and researchers we know, have shown serious interest, and we expect around six active researchers by the end of 2026."
+      "We plan to keep the group small, and members can join for the atomic project that is a single paper, which lets every member own real work. The structure is flat by design, with ",
+      {
+       "t": "a",
+       "href": "https://markmusic.io",
+       "c": [
+        "me"
+       ]
+      },
+      " as head and everyone else as a member. I’m a junior at Stanford doing dexterous manipulation research at ILIAD. I previously worked at Mistral and won second place internationally at the World Robot Olympiad, one of the largest youth robotics competitions in the world, with an autonomous drone delivery service. Today the other members are ",
+      {
+       "t": "a",
+       "href": "https://www.felipebarbosa.co/",
+       "c": [
+        "Felipe Barbosa"
+       ]
+      },
+      ", a junior who does research at REAL and previously worked at Millennium as a quantitative researcher, and ",
+      {
+       "t": "a",
+       "href": "https://www.linkedin.com/in/joaobarbosa591/",
+       "c": [
+        "João Barbosa"
+       ]
+      },
+      ", a freshman who works with Hazy Research and the Scaling Intelligence Lab. Several others, among the most capable builders and researchers we know, have shown serious interest, and we expect around six active researchers by the end of 2026."
      ]
     },
     {

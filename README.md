@@ -37,15 +37,14 @@ npm run dev
 - `src/components/contours`: the colored contour lines behind the masthead, ported from the Cambrian
   website's background (`config.ts` tunes them).
 - `src/components/essay`: the renderer for the essay's blocks and inline text, and the sidenotes.
-- `src/styles/globals.css`: fonts, colors, the PDF's faked bold and the drop cap.
+- `src/styles/globals.css`: fonts, colors and the drop cap.
 
-Everything is set in Benne, the face of both the PDF and situational-awareness.ai, apart from the
-typewriter face (CMU Typewriter) of the contour lines and the contents' numbers. The masthead's title
-and tagline follow situational-awareness.ai; its contents follow anthropic.com's model pages. The
-header at the top of the window is drawn in the "difference" blend, so it inverts whatever lies
-beneath it; the masthead's contour lines keep clear of its text instead. In the essay, bold is
-drawn the way the PDF draws it, by stroking each letter's outline: 2.5% of the type size for bold
-text (a little lighter than the PDF's 3.5%) and 1.6% for titles, as in the PDF.
+Everything is set in Exposure (`src/fonts`, in its regular, italic, bold and bold italic): the
+text, the masthead and its contents' numbers, and the contour lines' characters. Only the math
+keeps KaTeX's faces. The PDF stays in Benne. The masthead's title and tagline follow
+situational-awareness.ai; its contents follow anthropic.com's model pages. The header at the top of
+the window is drawn in the "difference" blend, so it inverts whatever lies beneath it; the
+masthead's contour lines keep clear of its text instead.
 
 ## The PDF
 

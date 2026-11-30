@@ -1,7 +1,13 @@
 import Link from "next/link";
 
 import type { Chapter, Note } from "~/content/types";
-import { chapterStartHref, essay, SITE } from "~/lib/site";
+import {
+  chapterStartHref,
+  CONTACT,
+  CONTACT_AFTER,
+  essay,
+  SITE,
+} from "~/lib/site";
 import { Blocks } from "./Blocks";
 import { Inlines } from "./Inlines";
 
@@ -9,12 +15,12 @@ export function ChapterView({ chapter }: { chapter: Chapter }) {
   const isIntro = chapter.slug === "";
   return (
     <article>
-      {/* Sized as whatisintelligence.antikythera.org sizes its titles: three times the text. The
+      {/* Two and a quarter times the text on wide screens, a little less on narrow ones. The
           introduction's title is the essay's, already in the header, so it does not mark itself. */}
       <h1
         id="title"
         data-section={isIntro ? undefined : chapter.title}
-        className="pdf-bold-title text-heading mt-0 mb-[0.4em] text-[2.3em] leading-[1.1] text-balance min-[641px]:text-[2.5em] min-[1025px]:text-[3em]"
+        className="pdf-bold-title text-heading mt-0 mb-[0.4em] text-[1.9em] leading-[1.1] text-balance min-[641px]:text-[2em] min-[1025px]:text-[2.25em]"
       >
         {chapter.title}
       </h1>
@@ -24,13 +30,14 @@ export function ChapterView({ chapter }: { chapter: Chapter }) {
             {SITE.subtitle}
           </p>
           <p className="text-muted mb-[1.5em] text-[1.05em]">
-            {SITE.author}, {SITE.date}
+            <em>{SITE.author}</em>, {SITE.date}
           </p>
         </>
       )}
       {/* The theme's .entry-header + .entry-content gap. */}
       <div className="mt-[0.875em]">
         <Blocks blocks={chapter.blocks} />
+        {chapter.slug === CONTACT_AFTER && <Blocks blocks={CONTACT} />}
       </div>
       <NextSection after={chapter} />
       <Notes notes={chapter.notes} />

@@ -19,7 +19,7 @@ function InlineNode({ node }: { node: Inline }) {
       );
     case "strong":
       return (
-        <strong className="pdf-bold text-heading">
+        <strong className="bold-run text-heading">
           <Inlines nodes={node.c} />
         </strong>
       );

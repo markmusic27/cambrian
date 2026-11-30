@@ -1,5 +1,5 @@
 import essayData from "~/content/essay.json";
-import type { Chapter, Essay } from "~/content/types";
+import type { Block, Chapter, Essay } from "~/content/types";
 
 export const essay = essayData as Essay;
 
@@ -16,6 +16,34 @@ export const SITE = {
   description:
     "Robotics is nearing its Cambrian explosion. An essay by Mark Music on why, and on Cambrian, a student-run robotics lab at Stanford to help bring it about.",
 };
+
+/**
+ * The website's own closing section, after the last chapter (The operation): how to get in touch,
+ * as the previous site put it. It is not part of the paper, so it lives here rather than in the
+ * LaTeX.
+ */
+export const CONTACT_AFTER = "the-operation";
+export const CONTACT: Block[] = [
+  { t: "h2", id: "contact", c: ["Contact"] },
+  {
+    t: "p",
+    c: [
+      "If you have a bet you want to test and Cambrian sounds appealing to you, we’d like to hear from you, whether or not you’re at Stanford or in a lab. Labs and companies interested in sponsoring research or learning more about what we’re up to are welcome too.",
+    ],
+  },
+  {
+    t: "p",
+    c: [
+      "Email us at ",
+      {
+        t: "a",
+        href: "mailto:mmusic@stanford.edu",
+        c: ["mmusic@stanford.edu"],
+      },
+      ".",
+    ],
+  },
+];
 
 export function chapterHref(chapter: Chapter): string {
   return chapter.slug ? `/${chapter.slug}` : "/";
@@ -43,8 +71,11 @@ export type NavItem = {
   color: string;
 };
 
-/** The color every entry's contour lines burst into: a dark brown, from the lines' Cambrian palette. */
-const BURST = "#7a5a3a";
+/**
+ * The color every entry's contour lines burst into: a dark gray. Now and then a line or two of a
+ * burst flashes in the links' hover blue instead (CONTOURS.burst.accent).
+ */
+const BURST = "#454545";
 
 /**
  * The masthead's contents, numbered as on anthropic.com's model pages: each chapter in turn, then

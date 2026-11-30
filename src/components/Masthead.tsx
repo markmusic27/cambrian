@@ -14,7 +14,7 @@ const LEADER = ".".repeat(240);
  * lines (contours/) that fade into the page below, then the contents, set as anthropic.com sets the
  * contents of its model pages: each entry's number in brackets in a typewriter face, a leader of
  * periods, and its title, a size smaller below 768px. Pointing at an entry bursts the contour lines
- * into a dark brown (data-burst; site.ts sets the color).
+ * into a dark gray, now and then with a line or two of blue (data-burst; site.ts sets the color).
  * The lines keep a rough patch of white clear around all of it (contours/config.ts, CONTOURS.text).
  * (Class names are written out in full so Tailwind can find them.)
  */
