@@ -1408,8 +1408,8 @@
      "t": "figure",
      "n": 1,
      "src": "/figures/figure_1.png",
-     "width": 2000,
-     "height": 1125,
+     "width": 1980,
+     "height": 1105,
      "caption": [
       "Three ways to capture demonstration trajectories for drilling. ",
       {
@@ -1474,8 +1474,8 @@
      "t": "figure",
      "n": 2,
      "src": "/figures/figure_2.png",
-     "width": 2000,
-     "height": 817,
+     "width": 4000,
+     "height": 1634,
      "caption": [
       "An early version of our coupling. ",
       {
