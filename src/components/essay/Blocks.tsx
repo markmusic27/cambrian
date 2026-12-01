@@ -20,7 +20,6 @@ function BlockNode({ block }: { block: Block }) {
       return (
         <h2
           id={block.id}
-          data-section={plainText(block.c)}
           className="pdf-bold-title text-heading mt-[0.7em] mb-[0.35em] pt-[0.4em] text-[1.5em] leading-[1.2] text-balance italic"
         >
           <Inlines nodes={block.c} />
@@ -139,17 +138,4 @@ function Caption({ text }: { text: Inline[] }) {
       <Inlines nodes={text} />
     </figcaption>
   );
-}
-
-/** A heading's words without their markup, for the header at the top of the window. */
-export function plainText(nodes: Inline[]): string {
-  return nodes
-    .map((node) => {
-      if (typeof node === "string") return node;
-      if (node.t === "math") return node.tex;
-      if (node.t === "br") return " ";
-      if (node.t === "note") return "";
-      return plainText(node.c);
-    })
-    .join("");
 }

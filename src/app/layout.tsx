@@ -18,13 +18,6 @@ const exposure = localFont({
       weight: "700",
       style: "italic",
     },
-    // Heavy: the first, heavier cut of Exposure's bold, for the header at the top of the window.
-    { path: "../fonts/Exposure-Heavy.ttf", weight: "900", style: "normal" },
-    {
-      path: "../fonts/Exposure-HeavyItalic.ttf",
-      weight: "900",
-      style: "italic",
-    },
   ],
   display: "swap",
   variable: "--font-exposure",

@@ -15,11 +15,9 @@ export function ChapterView({ chapter }: { chapter: Chapter }) {
   const isIntro = chapter.slug === "";
   return (
     <article>
-      {/* Two and a quarter times the text on wide screens, a little less on narrow ones. The
-          introduction's title is the essay's, already in the header, so it does not mark itself. */}
+      {/* Two and a quarter times the text on wide screens, a little less on narrow ones. */}
       <h1
         id="title"
-        data-section={isIntro ? undefined : chapter.title}
         className="pdf-bold-title text-heading mt-0 mb-[0.4em] text-[1.9em] leading-[1.1] text-balance min-[641px]:text-[2em] min-[1025px]:text-[2.25em]"
       >
         {chapter.title}

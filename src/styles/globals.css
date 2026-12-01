@@ -68,13 +68,10 @@ html {
   background: #ffffff;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Anchors land just below the header that stays at the top of the window, which is four lines
-     of the text's size tall (src/components/ScrollHeader.tsx). */
-  scroll-padding-top: calc(var(--base) * 4);
 }
 
-/* Chapter titles and section headings land a line and a half below that header, not right
-   against it (ScrollHeader allows for this when it works out which section is being read). */
+/* Chapter titles and section headings land a line and a half below the top of the window, not
+   right against it. */
 main :is(h1, h2)[id] {
   scroll-margin-top: calc(var(--base) * 1.5);
 }
@@ -95,8 +92,7 @@ body {
 
 /*
  * Bold text and titles, in Exposure's own bold. (Named for the stroked bold the PDF fakes in
- * Benne.) The header at the top of the window is in Exposure's heavy instead (font-black, weight
- * 900; see src/app/layout.tsx).
+ * Benne.)
  */
 @utility pdf-bold {
   font-weight: 700;

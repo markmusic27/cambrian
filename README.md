@@ -32,8 +32,7 @@ npm run dev
 ## Where things are
 
 - `src/app`: the introduction (`page.tsx`) and the other chapters (`[slug]/page.tsx`).
-- `src/components/SiteShell.tsx`, `Masthead.tsx` and `ScrollHeader.tsx`: the masthead and its
-  contents, and the header that stays at the top of the window once the page is scrolled.
+- `src/components/SiteShell.tsx` and `Masthead.tsx`: the masthead and its contents.
 - `src/components/contours`: the colored contour lines behind the masthead, ported from the Cambrian
   website's background (`config.ts` tunes them).
 - `src/components/essay`: the renderer for the essay's blocks and inline text, and the sidenotes.
@@ -42,9 +41,8 @@ npm run dev
 Everything is set in Exposure (`src/fonts`, in its regular, italic, bold and bold italic): the
 text, the masthead and its contents' numbers, and the contour lines' characters. Only the math
 keeps KaTeX's faces. The PDF stays in Benne. The masthead's title and tagline follow
-situational-awareness.ai; its contents follow anthropic.com's model pages. The header at the top of
-the window is drawn in the "difference" blend, so it inverts whatever lies beneath it; the
-masthead's contour lines keep clear of its text instead.
+situational-awareness.ai; its contents follow anthropic.com's model pages. The masthead's contour
+lines keep clear of its text.
 
 ## The PDF
 

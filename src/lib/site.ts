@@ -53,7 +53,7 @@ export function chapterHref(chapter: Chapter): string {
 
 /**
  * A link to a chapter's title rather than its top, so it opens scrolled past the masthead, the title
- * just below the header at the top of the window (each page's h1 is #title).
+ * just below the top of the window (each page's h1 is #title).
  */
 export function chapterStartHref(chapter: Chapter): string {
   return `${chapterHref(chapter)}#title`;
