@@ -51,7 +51,7 @@
     {
      "t": "p",
      "c": [
-      "Roboticists have wondered for over a decade whether their own field would see such an explosion. In 2015, Gill Pratt, then overseeing the DARPA Robotics Challenge, argued that since machines were just beginning to see, robotics might be on the verge of the same kind of diversification.",
+      "Roboticists have long wondered whether their own field would see such an explosion. Gill Pratt raised the question back in 2015, while leading the DARPA Robotics Challenge, as machines were just beginning to perceive the world visually. Robotics, he argued, might be on the verge of the same kind of diversification.",
       {
        "t": "note",
        "n": 2,
@@ -113,102 +113,13 @@
          {
           "t": "strong",
           "c": [
-           "Validating a research direction has become dramatically cheaper and faster."
-          ]
-         },
-         " Until recently, setting up a single experiment could take weeks. You sourced parts from several vendors, integrated them, calibrated camera and end-effector poses, fabricated a data-collection rig, and wrote the code to run it all. Frontier AI has now collapsed the cost of software and is beginning to do the same for parts of hardware.",
-         {
-          "t": "note",
-          "n": 4,
-          "c": [
-           "Two members of OpenAI’s team recently used GPT-6 Astra to design a small device for talking to Codex in under a week. Astra produced the enclosure, designed the circuit board, and firmware without human edits. OpenAI, ",
-           {
-            "t": "a",
-            "href": "https://openai.com/index/accelerating-engineering-for-the-physical-world/",
-            "c": [
-             {
-              "t": "em",
-              "c": [
-               "Accelerating Engineering for the Physical World"
-              ]
-             }
-            ]
-           },
-           " (2026)."
-          ]
-         },
-         " The time to design a mechanical part is approaching the time it takes to print it, and iterating on a circuit board is limited mostly by how fast the components arrive. We’ve seen this firsthand. Last spring, a few of us built a self-driving golf cart",
-         {
-          "t": "note",
-          "n": 5,
-          "c": [
-           "The cart was built by Felipe Barbosa, Alex Kim, Georg von Manstein, Ethan Goodhart, and me, and it is open-sourced at ",
-           {
-            "t": "a",
-            "href": "https://github.com/autonomous-golf-cart/autonomous-golf-cart",
-            "c": [
-             "github.com/autonomous-golf-cart"
-            ]
-           },
-           "."
-          ]
-         },
-         " to test whether VLA models could generalize to a new environment and a new embodiment: Stanford campus, and a golf cart. Codex iteratively designed the mechanism that turns the steering wheel. At first it wasn’t accurate (the belt and pulley had slack) so Codex had me collect data on the steering-angle error, trained a small MLP to predict it, and corrected for it whenever it steered.",
-         {
-          "t": "note",
-          "n": 6,
-          "c": [
-           "The hardware fix would have been to measure the steering wheel’s true angle directly, with a hall-effect sensor. That meant buying the sensor and magnet, designing and printing a mount for the steering column, wiring it into the controller, and calibrating it, with every revision waiting on parts to arrive or a print to finish. Instead, I spent one long night recording how far the wheel strayed from its target, and Codex trained a small MLP to predict it, with no new parts at all. It worked perfectly."
-          ]
-         },
-         " For comparison, Google’s first self-driving prototype, which would become Waymo, took a team of DARPA veterans about eleven months and millions of dollars.",
-         {
-          "t": "note",
-          "n": 7,
-          "c": [
-           "Google’s project began in January 2009 with about fifteen veterans of the DARPA challenges, and that December its cars drove their first 100-mile route without human intervention. Each car carried a $75,000 lidar, and by 2015 the project had spent $1.1 billion [",
-           {
-            "t": "a",
-            "href": "https://waymo.com/blog/2020/04/in-the-drivers-seat-1000-mile-challenge/",
-            "c": [
-             "Waymo"
-            ]
-           },
-           ", ",
-           {
-            "t": "a",
-            "href": "https://spectrum.ieee.org/cars-that-think/transportation/self-driving/google-has-spent-over-11-billion-on-selfdriving-tech",
-            "c": [
-             "Harris"
-            ]
-           },
-           "]."
-          ]
-         },
-         " Ours was simpler, but it drove itself within six weeks, on $10,000. Now that software is free, the nature of building robotics has changed. ",
-         {
-          "t": "em",
-          "c": [
-           "Comparatively simple hardware is now all you need."
-          ]
-         }
-        ]
-       }
-      ],
-      [
-       {
-        "t": "p",
-        "c": [
-         {
-          "t": "strong",
-          "c": [
            "Frontier language models are unveiling new research paradigms."
           ]
          },
          " In the old world of yestermonth, the prevailing view was that generalization required dedicated robot foundation models (RFMs). Vision-Language-Action (VLA) models and World Action (WAM) models offer different avenues to the same end-goal of zero and few-shot generalization, meaning that a robot can do tasks it wasn’t explicitly trained on, or learn them from a handful of examples.",
          {
           "t": "note",
-          "n": 8,
+          "n": 4,
           "c": [
            "In fact, within a single month this August, three frontier robotics labs independently claimed to have reached the “GPT-3 moment” for robotics [",
            {
@@ -245,7 +156,7 @@
          "The latest series of LLMs, namely GPT-6 Astra, have arrived at robotics from another direction entirely. Their spatial reasoning capabilities are now strong enough to build realistic 3D environments from a single image and actuate robots directly.",
          {
           "t": "note",
-          "n": 9,
+          "n": 5,
           "c": [
            "NVIDIA tested GPT-6 Astra, with no robot-policy finetuning, on RoboLab-120, a benchmark of 120 simulated manipulation tasks. Driving the arm directly, it succeeded 66% of the time, and 75% in an agentic setup, against 37% for NVIDIA’s own Cosmos3-Nano-Policy and 28% for ",
            {
@@ -274,10 +185,10 @@
        {
         "t": "p",
         "c": [
-         "Controlling robots directly is the most visible change, but it’s far from the only one. A model that reasons well about space is useful at every layer of the robot learning stack. It can judge how well a rollout is going, produce the corrections a failing policy needs, choose which data to collect next, and build the environments a policy trains in. As our golf cart showed, it can even design the experiment itself. Each of these is a research direction that was out of reach a year ago.",
+         "Controlling robots directly is the most visible change, but it’s far from the only one. A model that reasons well about space is useful at every layer of the robot learning stack. It can judge how well a rollout is going, produce the corrections a failing policy needs, choose which data to collect next, and build the environments a policy trains in. It can even design the experiment itself, since autoresearch, AI running the research loop end to end, is improving rapidly. Each of these is a research direction that was out of reach a year ago.",
          {
           "t": "note",
-          "n": 10,
+          "n": 6,
           "c": [
            "Google DeepMind’s ",
            {
@@ -321,10 +232,10 @@
          {
           "t": "p",
           "c": [
-           "Personally, I’m not troubled by these models. Quite the opposite: they profoundly excite me, and they’re the very reason I believe an endeavor like Cambrian can have such an impact on robotics. Dr. Jim Fan of NVIDIA’s GEAR Lab put it well in his talk: robotics is no longer an elitist sport. He walked through the ways Astra can work with GR00T 2, NVIDIA’s newly released world action model. Astra can paint guidance directly onto the robot’s camera view, step in to correct its actions mid-task, or call it as one skill in a library alongside code it writes itself. Working together, the two completed a long assembly task that Fan said he couldn’t have imagined before 2027, and he was clear that neither could have done it alone.",
+           "Personally, I’m not troubled by these models. Quite the opposite: they profoundly excite me, and they’re the very reason I believe a small, focused team can have such an impact on robotics. Dr. Jim Fan of NVIDIA’s GEAR Lab put it well in his talk: robotics is no longer an elitist sport. He walked through the ways Astra can work with GR00T 2, NVIDIA’s newly released world action model. Astra can paint guidance directly onto the robot’s camera view, step in to correct its actions mid-task, or call it as one skill in a library alongside code it writes itself. Working together, the two completed a long assembly task that Fan said he couldn’t have imagined before 2027, and he was clear that neither could have done it alone.",
            {
             "t": "note",
-            "n": 11,
+            "n": 7,
             "c": [
              "In his ",
              {
@@ -353,7 +264,102 @@
              "."
             ]
            },
-           " The old techniques are becoming components a frontier model can orchestrate. As Fan put it, frontier models lower the barrier to entry for robotics and raise its ceiling. I agree with him, and I wholeheartedly believe that a Cambrian explosion is coming. I encourage researchers to see this as a moment of unprecedented opportunity and to use these models to accelerate their research, rather than treat them as a bitter pill to swallow."
+           " Maybe the old techniques survive as skills a frontier model calls on, the way Astra calls on GR00T 2. Maybe they don’t, and in a few years we’ll look back on today’s robot-specific pipelines the way vision researchers look back on hand-engineered features. Either way, as Fan put it, frontier models lower the barrier to entry for robotics and raise its ceiling."
+          ]
+         },
+         {
+          "t": "p",
+          "c": [
+           "So yes, the architecture war may be over. But it has just ushered in a completely new era. So why mourn the old paradigm? We get to build the next one, and with it, how people will live and work alongside machines. I can’t think of anything more exciting."
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "c": [
+         {
+          "t": "strong",
+          "c": [
+           "Validating a research direction has become dramatically cheaper and faster."
+          ]
+         },
+         " Until recently, setting up a single experiment could take weeks. You sourced parts from several vendors, integrated them, calibrated camera and end-effector poses, fabricated a data-collection rig, and wrote the code to run it all. Frontier AI has now collapsed the cost of software and is beginning to do the same for parts of hardware.",
+         {
+          "t": "note",
+          "n": 8,
+          "c": [
+           "Two members of OpenAI’s team recently used GPT-6 Astra to design a small device for talking to Codex in under a week. Astra produced the enclosure, designed the circuit board, and firmware without human edits. OpenAI, ",
+           {
+            "t": "a",
+            "href": "https://openai.com/index/accelerating-engineering-for-the-physical-world/",
+            "c": [
+             {
+              "t": "em",
+              "c": [
+               "Accelerating Engineering for the Physical World"
+              ]
+             }
+            ]
+           },
+           " (2026)."
+          ]
+         },
+         " The time to design a mechanical part is approaching the time it takes to print it, and iterating on a circuit board is limited mostly by how fast the components arrive. We’ve seen this firsthand. Last spring, a few of us built a self-driving golf cart",
+         {
+          "t": "note",
+          "n": 9,
+          "c": [
+           "The cart was built by Felipe Barbosa, Alex Kim, Georg von Manstein, Ethan Goodhart, and me, and it is open-sourced at ",
+           {
+            "t": "a",
+            "href": "https://github.com/autonomous-golf-cart/autonomous-golf-cart",
+            "c": [
+             "github.com/autonomous-golf-cart"
+            ]
+           },
+           "."
+          ]
+         },
+         " to test whether VLA models could generalize to a new environment and a new embodiment: Stanford campus, and a golf cart. Codex iteratively designed the mechanism that turns the steering wheel. At first it wasn’t accurate (the belt and pulley had slack) so Codex had me collect data on the steering-angle error, trained a small MLP to predict it, and corrected for it whenever it steered.",
+         {
+          "t": "note",
+          "n": 10,
+          "c": [
+           "The hardware fix would have been to measure the steering wheel’s true angle directly, with a hall-effect sensor. That meant buying the sensor and magnet, designing and printing a mount for the steering column, wiring it into the controller, and calibrating it, with every revision waiting on parts to arrive or a print to finish. Instead, I spent one long night recording how far the wheel strayed from its target, and Codex trained a small MLP to predict it, with no new parts at all. It worked perfectly."
+          ]
+         },
+         " For comparison, Google’s first self-driving prototype, which would become Waymo, took a team of DARPA veterans about eleven months and millions of dollars.",
+         {
+          "t": "note",
+          "n": 11,
+          "c": [
+           "Google’s project began in January 2009 with about fifteen veterans of the DARPA challenges, and that December its cars drove their first 100-mile route without human intervention. Each car carried a $75,000 lidar, and by 2015 the project had spent $1.1 billion [",
+           {
+            "t": "a",
+            "href": "https://waymo.com/blog/2020/04/in-the-drivers-seat-1000-mile-challenge/",
+            "c": [
+             "Waymo"
+            ]
+           },
+           ", ",
+           {
+            "t": "a",
+            "href": "https://spectrum.ieee.org/cars-that-think/transportation/self-driving/google-has-spent-over-11-billion-on-selfdriving-tech",
+            "c": [
+             "Harris"
+            ]
+           },
+           "]."
+          ]
+         },
+         " Ours was simpler, but it drove itself within six weeks, on $10,000. Now that software is free, the nature of building robotics has changed. ",
+         {
+          "t": "em",
+          "c": [
+           "Comparatively simple hardware is now all you need."
           ]
          }
         ]
@@ -566,67 +572,6 @@
     {
      "n": 4,
      "c": [
-      "Two members of OpenAI’s team recently used GPT-6 Astra to design a small device for talking to Codex in under a week. Astra produced the enclosure, designed the circuit board, and firmware without human edits. OpenAI, ",
-      {
-       "t": "a",
-       "href": "https://openai.com/index/accelerating-engineering-for-the-physical-world/",
-       "c": [
-        {
-         "t": "em",
-         "c": [
-          "Accelerating Engineering for the Physical World"
-         ]
-        }
-       ]
-      },
-      " (2026)."
-     ]
-    },
-    {
-     "n": 5,
-     "c": [
-      "The cart was built by Felipe Barbosa, Alex Kim, Georg von Manstein, Ethan Goodhart, and me, and it is open-sourced at ",
-      {
-       "t": "a",
-       "href": "https://github.com/autonomous-golf-cart/autonomous-golf-cart",
-       "c": [
-        "github.com/autonomous-golf-cart"
-       ]
-      },
-      "."
-     ]
-    },
-    {
-     "n": 6,
-     "c": [
-      "The hardware fix would have been to measure the steering wheel’s true angle directly, with a hall-effect sensor. That meant buying the sensor and magnet, designing and printing a mount for the steering column, wiring it into the controller, and calibrating it, with every revision waiting on parts to arrive or a print to finish. Instead, I spent one long night recording how far the wheel strayed from its target, and Codex trained a small MLP to predict it, with no new parts at all. It worked perfectly."
-     ]
-    },
-    {
-     "n": 7,
-     "c": [
-      "Google’s project began in January 2009 with about fifteen veterans of the DARPA challenges, and that December its cars drove their first 100-mile route without human intervention. Each car carried a $75,000 lidar, and by 2015 the project had spent $1.1 billion [",
-      {
-       "t": "a",
-       "href": "https://waymo.com/blog/2020/04/in-the-drivers-seat-1000-mile-challenge/",
-       "c": [
-        "Waymo"
-       ]
-      },
-      ", ",
-      {
-       "t": "a",
-       "href": "https://spectrum.ieee.org/cars-that-think/transportation/self-driving/google-has-spent-over-11-billion-on-selfdriving-tech",
-       "c": [
-        "Harris"
-       ]
-      },
-      "]."
-     ]
-    },
-    {
-     "n": 8,
-     "c": [
       "In fact, within a single month this August, three frontier robotics labs independently claimed to have reached the “GPT-3 moment” for robotics [",
       {
        "t": "a",
@@ -655,7 +600,7 @@
      ]
     },
     {
-     "n": 9,
+     "n": 5,
      "c": [
       "NVIDIA tested GPT-6 Astra, with no robot-policy finetuning, on RoboLab-120, a benchmark of 120 simulated manipulation tasks. Driving the arm directly, it succeeded 66% of the time, and 75% in an agentic setup, against 37% for NVIDIA’s own Cosmos3-Nano-Policy and 28% for ",
       {
@@ -679,7 +624,7 @@
      ]
     },
     {
-     "n": 10,
+     "n": 6,
      "c": [
       "Google DeepMind’s ",
       {
@@ -698,7 +643,7 @@
      ]
     },
     {
-     "n": 11,
+     "n": 7,
      "c": [
       "In his ",
       {
@@ -725,6 +670,67 @@
        ]
       },
       "."
+     ]
+    },
+    {
+     "n": 8,
+     "c": [
+      "Two members of OpenAI’s team recently used GPT-6 Astra to design a small device for talking to Codex in under a week. Astra produced the enclosure, designed the circuit board, and firmware without human edits. OpenAI, ",
+      {
+       "t": "a",
+       "href": "https://openai.com/index/accelerating-engineering-for-the-physical-world/",
+       "c": [
+        {
+         "t": "em",
+         "c": [
+          "Accelerating Engineering for the Physical World"
+         ]
+        }
+       ]
+      },
+      " (2026)."
+     ]
+    },
+    {
+     "n": 9,
+     "c": [
+      "The cart was built by Felipe Barbosa, Alex Kim, Georg von Manstein, Ethan Goodhart, and me, and it is open-sourced at ",
+      {
+       "t": "a",
+       "href": "https://github.com/autonomous-golf-cart/autonomous-golf-cart",
+       "c": [
+        "github.com/autonomous-golf-cart"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "n": 10,
+     "c": [
+      "The hardware fix would have been to measure the steering wheel’s true angle directly, with a hall-effect sensor. That meant buying the sensor and magnet, designing and printing a mount for the steering column, wiring it into the controller, and calibrating it, with every revision waiting on parts to arrive or a print to finish. Instead, I spent one long night recording how far the wheel strayed from its target, and Codex trained a small MLP to predict it, with no new parts at all. It worked perfectly."
+     ]
+    },
+    {
+     "n": 11,
+     "c": [
+      "Google’s project began in January 2009 with about fifteen veterans of the DARPA challenges, and that December its cars drove their first 100-mile route without human intervention. Each car carried a $75,000 lidar, and by 2015 the project had spent $1.1 billion [",
+      {
+       "t": "a",
+       "href": "https://waymo.com/blog/2020/04/in-the-drivers-seat-1000-mile-challenge/",
+       "c": [
+        "Waymo"
+       ]
+      },
+      ", ",
+      {
+       "t": "a",
+       "href": "https://spectrum.ieee.org/cars-that-think/transportation/self-driving/google-has-spent-over-11-billion-on-selfdriving-tech",
+       "c": [
+        "Harris"
+       ]
+      },
+      "]."
      ]
     },
     {
