@@ -88,8 +88,9 @@ export const NAV: NavItem[] = (() => {
   const items = [
     ...essay.chapters.map((ch) => ({
       key: ch.slug,
-      // The introduction opens at the top, under the masthead; the other chapters at their titles.
-      href: ch.slug ? chapterStartHref(ch) : chapterHref(ch),
+      // Each opens in place: the masthead and contents stay where they are and the chapter below
+      // changes (Masthead's links don't scroll).
+      href: chapterHref(ch),
       label: ch.slug ? unlabeled(ch.title) : ch.label,
     })),
     { key: "pdf", href: SITE.pdf, label: "Full essay as PDF" },

@@ -110,6 +110,8 @@ export function Masthead({ current }: { current: string }) {
                 <li key={item.key}>
                   <Link
                     href={item.href}
+                    // The chapter changes beneath the contents without the page scrolling.
+                    scroll={false}
                     aria-current={isCurrent ? "page" : undefined}
                     data-burst={item.color}
                     className={`flex items-baseline gap-[2px] rounded-[2px] py-[7px] text-inherit no-underline transition-[opacity,color] duration-200 hover:text-[#0000ff] focus-visible:text-[#0000ff] focus-visible:outline-2 focus-visible:outline-offset-[3px] ${

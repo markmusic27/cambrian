@@ -20,7 +20,7 @@ function BlockNode({ block }: { block: Block }) {
       return (
         <h2
           id={block.id}
-          className="pdf-bold-title text-heading mt-[0.7em] mb-[0.35em] pt-[0.4em] text-[1.5em] leading-[1.2] text-balance italic"
+          className="pdf-bold-title text-heading mt-[0.7em] mb-[0.35em] pt-[0.4em] text-[1.35em] leading-[1.2] text-balance italic"
         >
           <Inlines nodes={block.c} />
         </h2>
@@ -60,7 +60,7 @@ function BlockNode({ block }: { block: Block }) {
             width={block.width}
             height={block.height}
             alt={`Figure ${block.n}`}
-            sizes="(max-width: 850px) 100vw, 824px"
+            sizes="(max-width: 820px) 100vw, 740px"
             className="h-auto w-full"
           />
           {/* The essay never refers to a figure or table by number, so captions go without one. */}

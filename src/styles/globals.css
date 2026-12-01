@@ -30,21 +30,17 @@
 }
 
 /*
- * The text's size and the column's width, after whatisintelligence.antikythera.org: 20px type in an
- * 824px column on wide screens, the column 52% of the window less the side margins below 1700px,
- * 16px type from 1024px down, and 18px type in a column nearly the window's width from 850px down.
+ * The text's size and the column's width. The column is as wide as situational-awareness.ai's,
+ * 740px, or the window's width less the side margins where that is narrower. The type is 20px on
+ * wide screens, after whatisintelligence.antikythera.org, 16px from 1024px down, and 18px from
+ * 850px down.
  */
 :root {
   color-scheme: light only;
   --base: 20px;
   --pad-body: calc(var(--base) * 2);
-  --width-text: 824px;
+  --width-text: min(740px, calc(100vw - var(--pad-body) * 2));
   --lh: 1.5;
-}
-@media (max-width: 1700px) {
-  :root {
-    --width-text: calc(52vw - var(--pad-body) * 2);
-  }
 }
 @media (max-width: 1024px) {
   :root {
@@ -54,12 +50,10 @@
 @media (max-width: 850px) {
   :root {
     --base: 18px;
-    --width-text: calc(100vw - var(--pad-body) * 6);
   }
 }
 @media (max-width: 640px) {
   :root {
-    --width-text: calc(100vw - var(--pad-body) * 2);
     --lh: 1.35;
   }
 }
@@ -97,8 +91,9 @@ body {
 @utility pdf-bold {
   font-weight: 700;
 }
+/* Chapter titles and section headings, in regular weight for now (700 sets them in bold). */
 @utility pdf-bold-title {
-  font-weight: 700;
+  font-weight: 400;
 }
 /* Bold run-ins in the text (the trends' opening sentences), a hair heavier than Exposure Bold. */
 @utility bold-run {

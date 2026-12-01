@@ -15,10 +15,10 @@ export function ChapterView({ chapter }: { chapter: Chapter }) {
   const isIntro = chapter.slug === "";
   return (
     <article>
-      {/* Two and a quarter times the text on wide screens, a little less on narrow ones. */}
+      {/* Just over twice the text on wide screens, a little less on narrow ones. */}
       <h1
         id="title"
-        className="pdf-bold-title text-heading mt-0 mb-[0.4em] text-[1.9em] leading-[1.1] text-balance min-[641px]:text-[2em] min-[1025px]:text-[2.25em]"
+        className="pdf-bold-title text-heading mt-0 mb-[0.4em] text-[1.75em] leading-[1.1] text-balance min-[641px]:text-[1.85em] min-[1025px]:text-[2.05em]"
       >
         {chapter.title}
       </h1>
