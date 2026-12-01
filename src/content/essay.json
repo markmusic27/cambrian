@@ -372,7 +372,7 @@
          {
           "t": "strong",
           "c": [
-           "A robotics ecosystem has formed around us."
+           "A robotics ecosystem has formed around Stanford."
           ]
          },
          " Most experiments no longer require training a model from scratch. Open-weight robot models like ",
@@ -454,7 +454,7 @@
            "]."
           ]
          },
-         " Whole companies now specialize in a single layer of the stack, like Rerun for robot data infrastructure, Modal for compute, and PCBWay for circuit boards. We also have the good fortune of being at Stanford. We can do our work inside labs like ILIAD and REAL, alongside the researchers who built much of the field, and learn from pioneers like Dorsa Sadigh, Shuran Song, and Marco Pavone, all while moving at the speed of a small, student-run group."
+         " Whole companies now specialize in a single layer of the stack, like Rerun for robot data infrastructure, Modal for compute, and PCBWay for circuit boards. We also have the good fortune of being at Stanford, where students can work inside labs like ILIAD and REAL, alongside the researchers who built much of the field, and learn from pioneers like Dorsa Sadigh, Shuran Song, and Marco Pavone, all while moving at the speed of a small, student-run group."
         ]
        }
       ]
