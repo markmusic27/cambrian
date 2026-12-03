@@ -88,6 +88,15 @@ const SHORT: Record<string, string> = {
   "multi-robot-collaboration": "Multi-robot collaboration",
 };
 
+/** Subsections left out of the contents, by heading id. */
+const UNLISTED = new Set([
+  "on-academia",
+  "on-industry",
+  "tool-use",
+  "real-time-rl",
+  "multi-robot-collaboration",
+]);
+
 /** A heading's text, without its markup. */
 function plain(nodes: Inline[]): string {
   return nodes
@@ -99,7 +108,7 @@ function plain(nodes: Inline[]): string {
 
 /**
  * The masthead's contents, numbered as on anthropic.com's model pages: each chapter in turn, with
- * its subsections under it (2.1, 2.2, …), then the PDF. Titles go without their labels. A chapter
+ * its subsections under it (3.1, 3.2, …; UNLISTED leaves some out), then the PDF. Titles go without their labels. A chapter
  * opens in place: the masthead and contents stay where they are and the chapter below changes
  * (Masthead's chapter links don't scroll). A subsection's link opens its chapter at its heading.
  */
@@ -116,7 +125,7 @@ export const NAV: NavItem[] = (() => {
     });
     let j = 0;
     for (const b of ch.blocks) {
-      if (b.t !== "h2") continue;
+      if (b.t !== "h2" || UNLISTED.has(b.id)) continue;
       j += 1;
       items.push({
         key: `${ch.slug}#${b.id}`,
