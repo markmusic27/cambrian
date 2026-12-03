@@ -42,7 +42,8 @@ function fitTitles(list: HTMLElement) {
  * The masthead: the title and tagline as situational-awareness.ai sets them, over colored contour
  * lines (contours/) that fade into the page below, then the contents, set as anthropic.com sets the
  * contents of its model pages: each entry's number in brackets in a typewriter face, a leader of
- * periods, and its title, a size smaller below 768px. Pointing at an entry bursts the contour lines
+ * periods, and its title, a size smaller below 768px. Each chapter's subsections are listed under it,
+ * indented, a touch smaller and in a lighter gray. Pointing at an entry bursts the contour lines
  * into a dark gray, now and then with a line or two of blue (data-burst; site.ts sets the color).
  * The lines keep a rough patch of white clear around all of it (contours/config.ts, CONTOURS.text).
  * (Class names are written out in full so Tailwind can find them.)
@@ -107,11 +108,20 @@ export function Masthead({ current }: { current: string }) {
             {NAV.map((item) => {
               const isCurrent = item.key === current;
               return (
-                <li key={item.key}>
+                <li
+                  key={item.key}
+                  // Subsections are indented under their chapters, a touch smaller and in a lighter gray.
+                  className={
+                    item.sub
+                      ? "pl-[1.6em] text-[15px] text-[#8a8a8a] min-[768px]:text-[17px]"
+                      : undefined
+                  }
+                >
                   <Link
                     href={item.href}
-                    // The chapter changes beneath the contents without the page scrolling.
-                    scroll={false}
+                    // A chapter changes beneath the contents without the page scrolling; a
+                    // subsection's link scrolls to its heading.
+                    scroll={!!item.sub}
                     aria-current={isCurrent ? "page" : undefined}
                     data-burst={item.color}
                     className={`flex items-baseline gap-[2px] rounded-[2px] py-[7px] text-inherit no-underline transition-[opacity,color] duration-200 hover:text-[#0000ff] focus-visible:text-[#0000ff] focus-visible:outline-2 focus-visible:outline-offset-[3px] ${

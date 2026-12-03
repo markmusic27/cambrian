@@ -1,5 +1,5 @@
 import essayData from "~/content/essay.json";
-import type { Block, Chapter, Essay } from "~/content/types";
+import type { Block, Chapter, Essay, Inline } from "~/content/types";
 
 export const essay = essayData as Essay;
 
@@ -20,11 +20,11 @@ export const SITE = {
 };
 
 /**
- * The website's own closing section, after the last chapter (The operation): how to get in touch,
+ * The website's own closing section, after the last chapter (Early directions): how to get in touch,
  * as the previous site put it. It is not part of the paper, so it lives here rather than in the
  * LaTeX.
  */
-export const CONTACT_AFTER = "the-operation";
+export const CONTACT_AFTER = "early-directions";
 export const CONTACT: Block[] = [
   { t: "h2", id: "contact", c: ["Contact"] },
   {
@@ -71,6 +71,8 @@ export type NavItem = {
   label: string;
   /** The color its contour lines burst into when it is pointed at. */
   color: string;
+  /** A subsection, listed under its chapter, a touch smaller and in a lighter gray. */
+  sub?: boolean;
 };
 
 /**
@@ -79,25 +81,59 @@ export type NavItem = {
  */
 const BURST = "#454545";
 
+/** Shorter titles for the contents than the subsections' headings, by heading id. */
+const SHORT: Record<string, string> = {
+  "tool-use": "Unexplored end-effectors and tool use",
+  "real-time-rl": "Real-time RL for frontier models",
+  "multi-robot-collaboration": "Multi-robot collaboration",
+};
+
+/** A heading's text, without its markup. */
+function plain(nodes: Inline[]): string {
+  return nodes
+    .map((n) =>
+      typeof n === "string" ? n : "c" in n ? plain(n.c) : "",
+    )
+    .join("");
+}
+
 /**
- * The masthead's contents, numbered as on anthropic.com's model pages: each chapter in turn, then
- * the PDF. Titles go without their labels. The pages open at their titles, all
- * but the introduction, which opens at the top.
+ * The masthead's contents, numbered as on anthropic.com's model pages: each chapter in turn, with
+ * its subsections under it (2.1, 2.2, …), then the PDF. Titles go without their labels. A chapter
+ * opens in place: the masthead and contents stay where they are and the chapter below changes
+ * (Masthead's chapter links don't scroll). A subsection's link opens its chapter at its heading.
  */
 export const NAV: NavItem[] = (() => {
-  const items = [
-    ...essay.chapters.map((ch) => ({
+  const items: NavItem[] = [];
+  essay.chapters.forEach((ch, i) => {
+    const num = `${i + 1}`;
+    items.push({
       key: ch.slug,
-      // Each opens in place: the masthead and contents stay where they are and the chapter below
-      // changes (Masthead's links don't scroll).
       href: chapterHref(ch),
+      num,
       label: ch.slug ? unlabeled(ch.title) : ch.label,
-    })),
-    { key: "pdf", href: SITE.pdf, label: "Full essay as PDF" },
-  ];
-  return items.map((item, i) => ({
-    ...item,
-    num: `${i + 1}`,
+      color: BURST,
+    });
+    let j = 0;
+    for (const b of ch.blocks) {
+      if (b.t !== "h2") continue;
+      j += 1;
+      items.push({
+        key: `${ch.slug}#${b.id}`,
+        href: `${chapterHref(ch)}#${b.id}`,
+        num: `${num}.${j}`,
+        label: SHORT[b.id] ?? plain(b.c),
+        color: BURST,
+        sub: true,
+      });
+    }
+  });
+  items.push({
+    key: "pdf",
+    href: SITE.pdf,
+    num: `${essay.chapters.length + 1}`,
+    label: "Full essay as PDF",
     color: BURST,
-  }));
+  });
+  return items;
 })();

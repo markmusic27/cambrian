@@ -9,7 +9,9 @@ mobile after Calder, is kept as it was in [`old-website/`](old-website/), outsid
 
 ## The text
 
-The LaTeX source, `../whitepaper/Cambrian.tex`, is the only copy of the essay. After editing it, run:
+The site is made from `../whitepaper/Cambrian-no-operation.tex`, the paper without its last chapter,
+The operation (and so without the lab's finances). It is kept in step with `Cambrian.tex`, the full
+paper. After editing it, run:
 
 ```bash
 npm run content
@@ -46,9 +48,8 @@ lines keep clear of its text.
 
 ## The PDF
 
-`public/Cambrian.pdf`, linked as "Full essay as PDF", is a version of the paper without the lab's
-finances (no budget table or funding paragraph), the same cut as the website. It is put there by hand;
-`npm run content` leaves it alone, so the paper's own PDF never replaces it.
+`public/Cambrian.pdf`, linked as "Full essay as PDF", is the no-operation version of the paper,
+the same cut as the website. It is put there by hand; `npm run content` leaves it alone.
 
 ## The link preview
 

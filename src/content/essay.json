@@ -499,7 +499,7 @@
     {
      "t": "p",
      "c": [
-      "The rest of this essay is composed of three parts. The first explains why student-led research bets fit neither a traditional academic lab nor a company. The second describes our research philosophy and the three directions we’re most excited about. The third describes the lab we’re building to pursue them."
+      "The rest of this essay is composed of two parts. The first explains why student-led research bets fit neither a traditional academic lab nor a company. The second describes our research philosophy and the three directions we’re most excited about."
      ]
     }
    ],
@@ -1273,15 +1273,7 @@
     {
      "t": "p",
      "c": [
-      "What follows is a thorough account of each of our three directions. If you’d rather skip ahead to how the lab itself will run, ",
-      {
-       "t": "a",
-       "href": "/the-operation",
-       "c": [
-        "the operation"
-       ]
-      },
-      " has a chapter of its own."
+      "What follows is a thorough account of each of our three directions."
      ]
     },
     {
@@ -2203,69 +2195,6 @@
      "label": "IIc. Multi-robot collaboration with frontier models"
     }
    ]
-  },
-  {
-   "slug": "the-operation",
-   "label": "III. The operation",
-   "title": "The operation",
-   "blocks": [
-    {
-     "t": "p",
-     "c": [
-      "The Cambrian explosion is within reach, and we’ve shaped this lab around the work of bringing it about. The research done in the next few years will define what robots are and how we interact with them. We imagine them as capable generalists, not like appliances built for a single job but as intelligent collaborators, able to adapt to whatever the moment asks of them. We keep overhead to a minimum, so that as little as possible gets in the way of research. The unit of work we care about is the paper, because a paper is the complete pursuit of an idea, carried from the first experiment to the conclusions it can support. Research timelines vary significantly, but with frontier AI we think an idea can become a paper in a matter of weeks, which lets a small group place many bets in the time it once took to place one."
-     ]
-    },
-    {
-     "t": "p",
-     "c": [
-      "Because our output is papers, we have no product to sell and no equity to divide, but we don’t think that makes the work any less consequential. Some of the most influential ideas in robot learning, like ALOHA and UMI, began as a paper and a low-cost rig from a small team, and went on to become tools much of the field now builds on. For a moment, picture a world in which these directions work. Imagine a robot that can put on whatever tool a task calls for, keep learning after it’s deployed, or build alongside a partner. This robot would be useful wherever physical work gets done, and we expect what we learn to reach factories, warehouses, hospitals, farms and laboratories through everyone who builds on it."
-     ]
-    },
-    {
-     "t": "p",
-     "c": [
-      "We plan to keep the group small, and members can join for the atomic project that is a single paper, which lets every member own real work. The structure is flat by design, with ",
-      {
-       "t": "a",
-       "href": "https://markmusic.io",
-       "c": [
-        "me"
-       ]
-      },
-      " as head and everyone else as a member. I’m a junior at Stanford doing dexterous manipulation research at ILIAD. I previously worked at Mistral and won second place internationally at the World Robot Olympiad, one of the largest youth robotics competitions in the world, with an autonomous drone delivery service. Today the other members are ",
-      {
-       "t": "a",
-       "href": "https://www.felipebarbosa.co/",
-       "c": [
-        "Felipe Barbosa"
-       ]
-      },
-      ", a junior who does research at REAL and previously worked at Millennium as a quantitative researcher, and ",
-      {
-       "t": "a",
-       "href": "https://www.linkedin.com/in/joaobarbosa591/",
-       "c": [
-        "João Barbosa"
-       ]
-      },
-      ", a freshman who works with Hazy Research and the Scaling Intelligence Lab. Several others, among the most capable builders and researchers we know, have shown serious interest, and we expect around six active researchers by the end of 2026."
-     ]
-    },
-    {
-     "t": "p",
-     "c": [
-      "I hold the budget and make the final calls, and each research direction has a single owner who decides how it runs. Anyone can buy what they need for under $100 without asking. That’s our small answer to the approval chains described earlier, and we keep every other kind of admin as close to zero as we can. Once a week the whole lab meets to talk about where the field is heading, the papers that have excited us, and how each direction is progressing and what could speed it up."
-     ]
-    },
-    {
-     "t": "p",
-     "c": [
-      "Stanford students join through conversations about research. We want to hear where they think the field is going and which bet they’d stake their time on, and we want to see proof of exceptional ability, usually in something they’ve built. If those conversations go well, we run a short MVE together, which is the best way we know for both sides to see what working together is actually like."
-     ]
-    }
-   ],
-   "notes": [],
-   "anchors": []
   }
  ]
 }

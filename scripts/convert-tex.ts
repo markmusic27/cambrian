@@ -1,5 +1,6 @@
 /**
- * Converts the whitepaper's LaTeX (../whitepaper/Cambrian.tex) into src/content/essay.json, which
+ * Converts the whitepaper's LaTeX (../whitepaper/Cambrian-no-operation.tex, the paper without its
+ * last chapter, The operation, and so without the lab's finances) into src/content/essay.json, which
  * the site renders, and copies in the figures, the PDF and the fonts. The LaTeX stays the only copy
  * of the text, so after editing the paper run:
  *
@@ -396,10 +397,6 @@ function convert(tex: string): Essay {
     tex.indexOf("\\end{document}"),
   );
   doc = stripComments(doc);
-  // The lab's finances stay off the website: the essay ends there just before the budget table,
-  // leaving out the table and the funding paragraph after it.
-  const finances = doc.indexOf("\\begin{table}");
-  if (finances >= 0) doc = doc.slice(0, finances);
   // The cover is set by hand; the masthead and the title replace it on the web.
   doc = doc.slice(doc.indexOf("\\clearpage") + "\\clearpage".length);
   // On paper the reader is pointed to a page number; on the web the chapter is a link away.
@@ -465,7 +462,9 @@ function convert(tex: string): Essay {
 function main() {
   let essay: Essay;
   try {
-    essay = convert(readFileSync(path.join(PAPER, "Cambrian.tex"), "utf8"));
+    essay = convert(
+      readFileSync(path.join(PAPER, "Cambrian-no-operation.tex"), "utf8"),
+    );
   } catch (e) {
     if (e instanceof TexError) {
       console.error(`convert-tex: ${e.message}`);
@@ -488,8 +487,8 @@ function main() {
         );
     }
   }
-  // public/Cambrian.pdf is not copied from the paper: the site's PDF is a version without the lab's
-  // finances, put there by hand.
+  // public/Cambrian.pdf is not copied from the paper: the site's PDF, the same no-operation version,
+  // is put there by hand.
   // The site's face, Exposure, lives in src/fonts on its own; the paper's Benne is not copied.
 
   const notes = essay.chapters.reduce((sum, ch) => sum + ch.notes.length, 0);
